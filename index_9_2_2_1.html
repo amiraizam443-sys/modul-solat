@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solat Sebagai Tiang Agama — Persekitaran Pembelajaran Digital Bermakna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://esm.sh/three@0.160.0",
+    "postprocessing": "https://esm.sh/postprocessing@6.35.3?deps=three@0.160.0"
+  }
+}
+</script>
+<style>
+/* ============================================================
+   TOKENS
+=============================================================== */
+:root{
+  --emerald-900:#0A3327;
+  --emerald-800:#0C3D2E;
+  --emerald-700:#114B3A;
+  --emerald-600:#166349;
+  --emerald-500:#1C7A56;
+  --emerald-400:#2E9670;
+  --gold-600:#A9812F;
+  --gold-500:#C9A24B;
+  --gold-400:#DEC17A;
+  --gold-300:#EAD6A0;
+  --cream-100:#FBF8F1;
+  --cream-200:#F5EFDF;
+  --cream-300:#EDE3C8;
+  --ink-900:#152420;
+  --ink-700:#3A473F;
+  --ink-500:#66756B;
+  --white:#FFFFFF;
+
+  --bg:var(--cream-100);
+  --bg-alt:var(--cream-200);
+  --surface:rgba(255,255,255,0.6);
+  --surface-solid:#FFFFFF;
+  --border:rgba(17,75,58,0.12);
+  --text:var(--ink-900);
+  --text-soft:var(--ink-700);
+  --text-mute:var(--ink-500);
+  --primary:var(--emerald-700);
+  --primary-strong:var(--emerald-900);
+  --accent:var(--gold-500);
+
+  --font-display:'Amiri', serif;
+  --font-body:'Plus Jakarta Sans', sans-serif;
+
+  --radius-sm:12px;
+  --radius-md:20px;
+  --radius-lg:32px;
+  --shadow-soft:0 8px 30px rgba(20,50,40,0.08);
+  --shadow-mid:0 20px 60px rgba(20,50,40,0.14);
+  --shadow-strong:0 30px 80px rgba(10,30,25,0.22);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+html.dark{
+  --bg:#0A1712;
+  --bg-alt:#0D1F18;
+  --surface:rgba(20,45,36,0.55);
+  --surface-solid:#0F2A20;
+  --border:rgba(222,193,122,0.14);
+  --text:#F3EFE1;
+  --text-soft:#C9D6CD;
+  --text-mute:#8CA096;
+  --primary:var(--gold-400);
+  --primary-strong:var(--gold-300);
+  --accent:var(--gold-400);
+  --shadow-soft:0 8px 30px rgba(0,0,0,0.35);
+  --shadow-mid:0 20px 60px rgba(0,0,0,0.45);
+  --shadow-strong:0 30px 80px rgba(0,0,0,0.6);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(201,162,75,0.10), transparent 60%),
+    radial-gradient(1000px 700px at 100% 0%, rgba(17,75,58,0.08), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  transition:background .5s var(--ease), color .5s var(--ease);
+  overflow-x:hidden;
+  cursor:default;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+::selection{background:var(--gold-400); color:var(--emerald-900);}
+
+.container{max-width:1180px; margin:0 auto; padding:0 32px;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent); font-weight:700; margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:22px; height:1.5px; background:var(--accent); display:inline-block;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; line-height:1.15; color:var(--text);}
+h2{font-size:clamp(32px,4.4vw,52px); letter-spacing:-.01em;}
+h3{font-size:clamp(22px,2.6vw,28px);}
+p{color:var(--text-soft); line-height:1.75; font-size:16px;}
+.lede{font-size:clamp(17px,1.6vw,20px); max-width:620px; color:var(--text-soft);}
+
+.section{position:relative; padding:130px 0;}
+.section-alt{background:var(--bg-alt);}
+.reveal{opacity:0; transform:translateY(36px); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1; transform:none;}
+.reveal-scale{opacity:0; transform:scale(.94); filter:blur(6px); transition:all 1s var(--ease);}
+.reveal-scale.in{opacity:1; transform:scale(1); filter:blur(0);}
+.stagger > *{transition-delay:calc(var(--i,0) * 90ms);}
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 30px; border-radius:100px; font-weight:600; font-size:15px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800)); color:#fff; box-shadow:var(--shadow-soft);}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:var(--shadow-mid);}
+.btn-ghost{background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); color:var(--text);}
+.btn-ghost:hover{transform:translateY(-3px); border-color:var(--accent);}
+
+/* ============================================================
+   PROGRESS BAR / NAV
+=============================================================== */
+#progress-bar{position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--gold-500),var(--emerald-500)); width:0%; z-index:9999; transition:width .1s linear;}
+
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 40px; transition:all .4s var(--ease);
+}
+.navbar.scrolled{
+  padding:12px 40px;
+  background:var(--surface); backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--border); box-shadow:var(--shadow-soft);
+}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:19px;}
+.brand .dot{width:9px; height:9px; border-radius:50%; background:var(--accent);}
+.nav-links{display:flex; gap:6px; align-items:center;}
+.nav-links a{
+  position:relative; font-size:14.5px; font-weight:500; padding:9px 16px; border-radius:100px; color:var(--text-soft);
+  transition:color .3s;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:16px; right:16px; bottom:5px; height:2px; background:var(--accent);
+  transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease);
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-actions{display:flex; align-items:center; gap:12px;}
+#theme-toggle, #search-toggle{
+  width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:var(--surface); border:1px solid var(--border); transition:transform .3s;
+}
+#theme-toggle:hover, #search-toggle:hover{transform:rotate(20deg) scale(1.06);}
+.nav-toggle{display:none;}
+
+/* ============================================================
+   HERO — "Arc of Five" signature motif
+=============================================================== */
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; padding-top:80px;
+}
+.hero-bg{position:absolute; inset:0; z-index:0;}
+.hero-pattern{position:absolute; inset:0; opacity:.5;}
+.gridscan-bg{position:absolute; inset:0; z-index:1; overflow:hidden;}
+.gridscan-bg canvas{display:block; width:100% !important; height:100% !important;}
+.hero-glow{position:absolute; width:900px; height:900px; border-radius:50%; filter:blur(90px); opacity:.35;}
+.glow-1{background:var(--emerald-400); top:-300px; left:-250px;}
+.glow-2{background:var(--gold-400); bottom:-350px; right:-250px;}
+
+.mosque-silhouette{position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:min(1100px,120vw); opacity:.9; z-index:1; pointer-events:none;}
+.mosque-silhouette path{fill:var(--emerald-900);}
+html.dark .mosque-silhouette path{fill:#04120C;}
+
+.hero-content{position:relative; z-index:5; text-align:center; max-width:900px; margin:0 auto; padding:0 24px;}
+.hero-arabic{font-family:var(--font-display); font-size:clamp(30px,4vw,46px); color:var(--accent); margin-bottom:22px; letter-spacing:.02em;}
+.hero-title{font-size:clamp(42px,7.2vw,88px); letter-spacing:-.02em; margin-bottom:22px;}
+.hero-title em{font-style:normal; color:var(--emerald-500); background:linear-gradient(120deg,var(--emerald-500),var(--gold-500)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero-subtitle{font-size:clamp(15px,1.6vw,18px); color:var(--text-soft); max-width:620px; margin:0 auto 42px; line-height:1.7;}
+.hero-ctas{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:70px;}
+
+/* Arc of five prayer times — signature element */
+.arc-five{position:relative; width:min(560px,88vw); height:170px; margin:0 auto;}
+.arc-five svg{width:100%; height:100%;}
+.arc-point{transition:all .5s var(--ease);}
+.arc-point circle{fill:var(--surface-solid); stroke:var(--border); stroke-width:1.5; transition:all .5s;}
+.arc-point.active circle{fill:var(--accent); stroke:var(--accent); filter:drop-shadow(0 0 10px var(--gold-400));}
+.arc-point text{font-family:var(--font-body); font-size:11px; font-weight:700; fill:var(--text-mute); transition:fill .5s;}
+.arc-point.active text{fill:var(--primary-strong); font-weight:800;}
+
+.scroll-indicator{position:absolute; bottom:34px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; z-index:5;}
+.scroll-indicator .mouse{width:26px; height:40px; border:2px solid var(--text-mute); border-radius:14px; position:relative;}
+.scroll-indicator .mouse::after{content:""; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:4px; height:8px; border-radius:2px; background:var(--accent); animation:scrollDot 1.8s infinite;}
+@keyframes scrollDot{0%{opacity:1; top:7px;} 70%{opacity:0; top:22px;} 100%{opacity:0; top:7px;}}
+.scroll-indicator span{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-mute);}
+
+/* ============================================================
+   CARDS — generic glass card system
+=============================================================== */
+.card{
+  background:var(--surface); backdrop-filter:blur(18px); border:1px solid var(--border);
+  border-radius:var(--radius-md); box-shadow:var(--shadow-soft);
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .4s;
+}
+.card:hover{transform:translateY(-8px); box-shadow:var(--shadow-mid); border-color:var(--accent);}
+.grid{display:grid; gap:26px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+
+.section-head{max-width:680px; margin-bottom:64px;}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+
+/* ============================================================
+   INTRO — objective cards
+=============================================================== */
+.obj-card{padding:34px 28px;}
+.obj-icon{width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800)); display:flex; align-items:center; justify-content:center; margin-bottom:20px;}
+.obj-icon svg{width:26px; height:26px; stroke:#fff;}
+.obj-card h4{font-family:var(--font-body); font-weight:700; font-size:17px; margin-bottom:10px; color:var(--text);}
+.obj-card p{font-size:14.5px;}
+
+/* stats */
+.stat-row{display:flex; gap:50px; flex-wrap:wrap; margin-top:56px;}
+.stat{flex:1; min-width:140px;}
+.stat .num{font-family:var(--font-display); font-size:44px; color:var(--primary); font-weight:700;}
+.stat .label{font-size:13.5px; color:var(--text-mute); margin-top:6px;}
+
+/* ============================================================
+   CONCEPT SECTION — timeline
+=============================================================== */
+.concept-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:start;}
+.evidence-card{padding:28px; margin-bottom:18px;}
+.evidence-card .tag{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700;}
+.evidence-card .arabic{font-family:var(--font-display); font-size:22px; margin:12px 0; color:var(--text); line-height:1.9;}
+.evidence-card .trans{font-size:14.5px; font-style:italic; color:var(--text-mute);}
+
+.timeline{position:relative; padding-left:36px; border-left:2px solid var(--border);}
+.tl-item{position:relative; padding-bottom:38px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:""; position:absolute; left:-43px; top:2px; width:14px; height:14px; border-radius:50%; background:var(--surface-solid); border:2.5px solid var(--accent);}
+.tl-item h4{font-family:var(--font-body); font-size:16px; font-weight:700; margin-bottom:6px;}
+.tl-item p{font-size:14px;}
+
+.video-placeholder{
+  aspect-ratio:16/9; border-radius:var(--radius-md); border:1px dashed var(--border);
+  background:linear-gradient(135deg, rgba(17,75,58,.06), rgba(201,162,75,.08));
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; margin-top:20px;
+}
+.video-placeholder .play{width:60px; height:60px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; transition:transform .3s;}
+.video-placeholder:hover .play{transform:scale(1.1);}
+.video-placeholder .play svg{width:22px; height:22px; fill:#fff; margin-left:3px;}
+.video-placeholder span{font-size:13px; color:var(--text-mute);}
+
+/* ============================================================
+   THINKING TOOLS — tabbed workspace
+=============================================================== */
+.tt-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:48px; border-bottom:1px solid var(--border); padding-bottom:0;}
+.tt-tab{
+  padding:12px 20px; font-size:14px; font-weight:600; color:var(--text-mute); border-radius:12px 12px 0 0;
+  position:relative; transition:color .3s;
+}
+.tt-tab.active{color:var(--primary);}
+.tt-tab.active::after{content:""; position:absolute; left:12px; right:12px; bottom:-1px; height:2.5px; background:var(--accent); border-radius:2px;}
+.tt-panel{display:none;}
+.tt-panel.active{display:block; animation:fadeUp .6s var(--ease);}
+@keyframes fadeUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
+
+/* Thinking-tool intro: huraian & fungsi */
+.tt-intro{
+  background:var(--surface); backdrop-filter:blur(18px); border:1px solid var(--border);
+  border-radius:var(--radius-md); box-shadow:var(--shadow-soft);
+  padding:26px 30px; margin-bottom:40px; max-width:920px; margin-left:auto; margin-right:auto;
+}
+.tt-intro h4{font-size:18px; margin-bottom:14px; color:var(--primary); display:flex; align-items:center; gap:10px;}
+.tt-intro h4::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0;}
+.tt-intro-row{display:flex; gap:10px; margin-bottom:10px; align-items:baseline;}
+.tt-intro-row:last-child{margin-bottom:0;}
+.tt-intro-row .tt-label{
+  flex-shrink:0; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--accent); min-width:76px;
+}
+.tt-intro-row p{font-size:14px; margin:0; color:var(--text-soft);}
+
+/* Circle map */
+.circle-map{position:relative; width:min(560px,94vw); height:min(560px,94vw); margin:0 auto;}
+.cm-center{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:150px; height:150px; border-radius:50%; background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800));
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-mid); z-index:3;
+}
+.cm-center span{color:#fff; font-family:var(--font-display); font-weight:700; font-size:22px; letter-spacing:.03em;}
+.cm-ring{position:absolute; inset:0; border-radius:50%; border:1.5px dashed var(--border);}
+.cm-node{
+  position:absolute; width:120px; padding:14px 12px; border-radius:16px; text-align:center;
+  transform:translate(-50%,-50%);
+}
+.cm-node span{font-size:13.5px; font-weight:600;}
+
+/* Tree map */
+.tree-map{display:flex; flex-direction:column; align-items:center; gap:0;}
+.tree-node{
+  padding:16px 26px; border-radius:14px; font-weight:700; text-align:center; margin-bottom:8px; cursor:pointer;
+  background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800)); color:#fff; box-shadow:var(--shadow-soft);
+}
+.tree-branch-line{width:2px; height:26px; background:var(--border);}
+.tree-level{display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:8px;}
+.tree-leaf{
+  padding:16px 20px; border-radius:14px; min-width:200px; text-align:center; cursor:pointer;
+}
+.tree-leaf h5{font-size:14.5px; font-weight:700; margin-bottom:8px;}
+.tree-leaf-detail{max-height:0; overflow:hidden; transition:max-height .5s var(--ease); font-size:13px; text-align:left;}
+.tree-leaf.open .tree-leaf-detail{max-height:260px; margin-top:8px;}
+.tree-leaf-detail ul{padding-left:18px;}
+.tree-leaf-detail li{margin-bottom:5px;}
+
+/* Flow map */
+.flow-map{display:flex; flex-direction:column; align-items:center; gap:0; max-width:520px; margin:0 auto;}
+.flow-step{
+  width:100%; padding:20px 26px; border-radius:16px; display:flex; align-items:center; gap:18px;
+  opacity:.35; transform:translateX(-14px); transition:all .6s var(--ease);
+}
+.flow-step.in{opacity:1; transform:none;}
+.flow-step .fn{width:40px; height:40px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; font-family:var(--font-display);}
+.flow-step h5{font-size:16px; margin-bottom:3px;}
+.flow-step p{font-size:13px;}
+.flow-connector{width:2px; height:28px; background:linear-gradient(var(--accent),transparent); margin:2px 0;}
+
+/* Brace map */
+.brace-wrap{display:flex; align-items:center; gap:0;}
+.brace-root{padding:22px 26px; border-radius:16px; background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800)); color:#fff; font-weight:700; text-align:center; min-width:150px;}
+.brace-svg{flex-shrink:0;}
+.brace-list{display:flex; flex-direction:column; gap:14px;}
+.brace-item{padding:14px 20px;}
+.brace-item h5{font-size:14.5px; margin-bottom:4px;}
+.brace-item p{font-size:13px;}
+
+/* Double bubble */
+.db-wrap{display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:18px; align-items:center;}
+.db-side{display:flex; flex-direction:column; gap:14px;}
+.db-title{padding:22px; border-radius:18px; text-align:center; font-weight:700; font-family:var(--font-display); font-size:20px; color:#fff;}
+.db-title.solat{background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800));}
+.db-title.puasa{background:linear-gradient(135deg,var(--gold-500),var(--gold-600));}
+.db-unique{padding:14px 16px; font-size:13.5px;}
+.db-shared{display:flex; flex-direction:column; gap:14px;}
+.db-shared .item{padding:14px 16px; text-align:center; font-size:13.5px; font-weight:600; background:var(--surface); border-radius:14px; border:1px solid var(--accent);}
+
+/* six hats */
+.hats-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+.hat-card{position:relative; height:190px; perspective:1200px;}
+.hat-inner{position:relative; width:100%; height:100%; transition:transform .7s var(--ease); transform-style:preserve-3d;}
+.hat-card:hover .hat-inner{transform:rotateY(180deg);}
+.hat-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; padding:24px; display:flex; flex-direction:column; justify-content:center;}
+.hat-face.front{color:#fff; align-items:center; text-align:center;}
+.hat-face.back{transform:rotateY(180deg); background:var(--surface-solid); border:1px solid var(--border);}
+.hat-face.front .hat-dot{width:16px; height:16px; border-radius:50%; margin-bottom:12px; box-shadow:0 0 0 6px rgba(255,255,255,.25);}
+.hat-face.front h5{font-family:var(--font-body); font-size:17px; font-weight:800;}
+.hat-face.front span{font-size:12px; opacity:.85; margin-top:4px;}
+.hat-face.back p{font-size:13px;}
+
+/* CoRT accordion */
+.accordion-item{border:1px solid var(--border); border-radius:16px; margin-bottom:14px; overflow:hidden; background:var(--surface);}
+.accordion-head{display:flex; align-items:center; justify-content:space-between; padding:20px 24px; cursor:pointer;}
+.accordion-head h5{font-size:16px; font-weight:700;}
+.accordion-head .tag{font-size:11px; color:var(--accent); font-weight:700; letter-spacing:.06em;}
+.accordion-plus{width:26px; height:26px; border-radius:50%; border:1px solid var(--border); position:relative; flex-shrink:0;}
+.accordion-plus::before,.accordion-plus::after{content:""; position:absolute; background:var(--text); top:50%; left:50%; transform:translate(-50%,-50%);}
+.accordion-plus::before{width:11px; height:1.6px;}
+.accordion-plus::after{width:1.6px; height:11px; transition:transform .35s var(--ease);}
+.accordion-item.open .accordion-plus::after{transform:translate(-50%,-50%) rotate(90deg) scaleY(0);}
+.accordion-body{max-height:0; overflow:hidden; transition:max-height .5s var(--ease);}
+.accordion-item.open .accordion-body{max-height:200px;}
+.accordion-body p{padding:0 24px 22px; font-size:14px;}
+
+/* ============================================================
+   6C MEANINGFUL LEARNING
+=============================================================== */
+.c6-card{padding:32px 28px; position:relative; overflow:hidden;}
+.c6-card .c6-letter{position:absolute; top:-10px; right:6px; font-family:var(--font-display); font-size:90px; font-weight:700; color:var(--border); z-index:0;}
+.c6-card .content{position:relative; z-index:1;}
+.c6-card h4{font-family:var(--font-body); font-size:18px; font-weight:800; margin-bottom:10px;}
+.c6-card p{font-size:14px;}
+
+/* ============================================================
+   INTERACTIVE LEARNING BLOCKS
+=============================================================== */
+.tool-card{padding:30px; text-align:center;}
+.tool-icon{width:56px; height:56px; margin:0 auto 18px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:var(--bg-alt); font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--primary); transition:all .4s var(--ease);}
+.tool-card:hover .tool-icon{background:var(--primary); color:#fff; transform:rotate(-8deg) scale(1.08);}
+.tool-card h4{font-size:16px; font-weight:700; margin-bottom:8px;}
+.tool-card p{font-size:13.5px;}
+.tool-embed{
+  margin-top:16px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:1px solid var(--border); border-radius:100px; padding:10px 18px; font-size:13px; font-weight:600;
+  color:var(--primary); background:var(--surface); transition:all .3s var(--ease);
+}
+.tool-embed:hover{background:var(--primary); color:#fff; border-color:var(--primary); transform:translateY(-2px);}
+
+/* ============================================================
+   SCENARIOS
+=============================================================== */
+.scenario-card{padding:34px; display:flex; flex-direction:column; gap:18px;}
+.scenario-card .badge{align-self:flex-start; padding:6px 14px; border-radius:100px; background:var(--bg-alt); font-size:12px; font-weight:700; color:var(--primary);}
+.scenario-q{background:var(--bg-alt); border-radius:14px; padding:16px 18px; font-size:13.5px;}
+.scenario-q strong{color:var(--primary);}
+textarea.reflect-input{
+  width:100%; border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:var(--surface-solid);
+  color:var(--text); font-family:var(--font-body); font-size:14px; resize:vertical; min-height:70px; transition:border-color .3s;
+}
+textarea.reflect-input:focus{outline:none; border-color:var(--accent);}
+
+/* ============================================================
+   MULTIMEDIA
+=============================================================== */
+.media-card{padding:28px; text-align:left;}
+.media-card .icon-line{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+.media-card .icon-line .ico{width:44px;height:44px;border-radius:12px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;}
+.media-card .icon-line .ico svg{width:20px;height:20px;stroke:var(--primary);}
+.media-card h4{font-size:15.5px; font-weight:700;}
+.media-card p{font-size:13.5px;}
+.qr-box{width:120px; height:120px; margin:16px auto 0; border-radius:12px; background:
+ repeating-conic-gradient(var(--text) 0% 25%, transparent 0% 50%) 0 0/16px 16px,
+ var(--surface-solid); border:6px solid var(--surface-solid); opacity:.85;}
+
+/* ============================================================
+   JUSTIFICATION
+=============================================================== */
+.theory-row{display:flex; gap:22px; padding:26px 0; border-bottom:1px solid var(--border);}
+.theory-row:last-child{border-bottom:none;}
+.theory-num{font-family:var(--font-display); font-size:26px; color:var(--accent); font-weight:700; width:56px; flex-shrink:0;}
+.theory-row h4{font-size:17px; margin-bottom:8px;}
+.theory-row p{font-size:14.5px;}
+
+/* ============================================================
+   AI TEACHING COMPANION (GEMINI CHAT)
+=============================================================== */
+.ai-chat{max-width:800px; margin:0 auto; padding:32px; border-radius:var(--radius-lg); display:flex; flex-direction:column; gap:18px;}
+.ai-chat-header{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+.ai-chat-title{display:flex; align-items:center; gap:12px;}
+.ai-dot{width:11px; height:11px; border-radius:50%; background:var(--emerald-400); box-shadow:0 0 0 4px rgba(46,150,112,.18); flex-shrink:0;}
+.ai-chat-title h4{font-size:16.5px; margin-bottom:2px;}
+.ai-chat-title p{font-size:12.5px; color:var(--text-mute); margin:0;}
+.ai-key-btn{padding:9px 18px; font-size:13px;}
+.ai-gem-btn{padding:9px 20px; font-size:13px;}
+.ai-chat-header .ai-chat-title{flex:1; min-width:220px;}
+.ai-key-panel{display:none; background:var(--bg-alt); border:1px solid var(--border); border-radius:14px; padding:18px 20px; flex-direction:column; gap:10px;}
+.ai-key-panel.open{display:flex;}
+.ai-key-panel p{font-size:12.5px; margin:0;}
+.ai-key-panel a{color:var(--primary); font-weight:600; text-decoration:underline;}
+.ai-key-row{display:flex; gap:10px; flex-wrap:wrap;}
+.ai-key-row input{
+  flex:1; min-width:200px; border:1px solid var(--border); border-radius:10px; padding:12px 14px; background:var(--surface-solid);
+  color:var(--text); font-family:var(--font-body); font-size:13.5px;
+}
+.ai-key-row input:focus{outline:none; border-color:var(--accent);}
+.ai-key-row .btn{padding:12px 22px; font-size:13.5px;}
+.ai-key-status{font-weight:600; color:var(--text-mute);}
+.ai-key-status.ok{color:var(--emerald-500);}
+.ai-messages{
+  display:flex; flex-direction:column; gap:14px; max-height:420px; overflow-y:auto;
+  padding:6px 4px; scrollbar-width:thin;
+}
+.ai-msg{display:flex;}
+.ai-msg-bot{justify-content:flex-start;}
+.ai-msg-user{justify-content:flex-end;}
+.ai-msg-bubble{
+  max-width:80%; padding:13px 17px; border-radius:16px; font-size:14px; line-height:1.65; white-space:pre-wrap;
+}
+.ai-msg-bot .ai-msg-bubble{background:var(--bg-alt); color:var(--text); border-bottom-left-radius:4px;}
+.ai-msg-user .ai-msg-bubble{background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800)); color:#fff; border-bottom-right-radius:4px;}
+.ai-msg-bubble.ai-typing{display:flex; gap:5px; align-items:center; padding:15px 18px;}
+.ai-msg-bubble.ai-typing span{width:6px; height:6px; border-radius:50%; background:var(--text-mute); opacity:.5; animation:aiTyping 1s infinite ease-in-out;}
+.ai-msg-bubble.ai-typing span:nth-child(2){animation-delay:.15s;}
+.ai-msg-bubble.ai-typing span:nth-child(3){animation-delay:.3s;}
+@keyframes aiTyping{0%,80%,100%{opacity:.35; transform:translateY(0);} 40%{opacity:1; transform:translateY(-3px);}}
+.ai-chips{display:flex; flex-wrap:wrap; gap:9px;}
+.ai-chip{
+  padding:9px 15px; border-radius:100px; background:var(--surface); border:1px solid var(--border);
+  font-size:12.5px; color:var(--text-soft); transition:all .3s var(--ease);
+}
+.ai-chip:hover{border-color:var(--accent); color:var(--text); transform:translateY(-2px);}
+.ai-input-row{display:flex; gap:12px; align-items:flex-end;}
+.ai-input-row textarea{
+  flex:1; resize:none; border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:var(--surface-solid);
+  color:var(--text); font-family:var(--font-body); font-size:14px; max-height:140px; transition:border-color .3s;
+}
+.ai-input-row textarea:focus{outline:none; border-color:var(--accent);}
+.ai-input-row .btn{padding:14px 26px; flex-shrink:0;}
+.ai-input-row .btn:disabled{opacity:.55; cursor:not-allowed; transform:none;}
+
+/* ============================================================
+   REFLECTION JOURNAL
+=============================================================== */
+.journal{max-width:760px; margin:0 auto; padding:42px; border-radius:var(--radius-lg);}
+.journal-q{margin-bottom:26px;}
+.journal-q label{display:block; font-weight:700; font-size:14.5px; margin-bottom:10px; color:var(--text);}
+.journal-q label span{color:var(--accent); margin-right:6px;}
+.journal-save{display:flex; justify-content:flex-end; margin-top:10px;}
+.save-note{font-size:12.5px; color:var(--text-mute); margin-top:14px; text-align:center;}
+
+/* ============================================================
+   ETHICS
+=============================================================== */
+.ethics-list{display:flex; flex-direction:column; gap:0;}
+.ethics-item{display:flex; gap:20px; align-items:flex-start; padding:22px 0; border-bottom:1px solid var(--border);}
+.ethics-item:last-child{border-bottom:none;}
+.ethics-num{font-family:var(--font-display); font-weight:700; color:var(--accent); font-size:20px;}
+.ethics-item h4{font-size:15.5px; margin-bottom:5px;}
+.ethics-item p{font-size:13.5px;}
+
+/* ============================================================
+   REFERENCES
+=============================================================== */
+.ref-item{padding:20px 0; border-bottom:1px solid var(--border); font-size:14px; line-height:1.8; color:var(--text-soft);}
+.ref-item:last-child{border-bottom:none;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-head{display:flex; justify-content:space-between; align-items:center; padding:22px 4px; cursor:pointer;}
+.faq-head h5{font-size:15.5px; font-weight:600;}
+.faq-body{max-height:0; overflow:hidden; transition:max-height .45s var(--ease);}
+.faq-item.open .faq-body{max-height:160px;}
+.faq-body p{padding:0 4px 20px; font-size:14px;}
+
+/* ============================================================
+   FOOTER
+=============================================================== */
+footer{background:var(--emerald-900); color:var(--cream-200); padding:70px 0 30px; position:relative; overflow:hidden;}
+footer::before{content:""; position:absolute; inset:0; background:radial-gradient(700px 400px at 90% 0%, rgba(201,162,75,.15), transparent);}
+footer .container{position:relative; z-index:1;}
+.footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.12);}
+.footer-brand{font-family:var(--font-display); font-size:22px; font-weight:700; color:#fff;}
+.footer-brand p{color:rgba(255,255,255,.55); font-size:13.5px; margin-top:10px; max-width:320px;}
+.footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+.footer-col h5{font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-400); margin-bottom:16px;}
+.footer-col a{display:block; font-size:13.5px; color:rgba(255,255,255,.7); margin-bottom:10px; transition:color .3s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:12.5px; color:rgba(255,255,255,.4); flex-wrap:wrap; gap:10px;}
+
+/* back to top */
+#back-top{
+  position:fixed; bottom:30px; right:30px; width:48px; height:48px; border-radius:50%; z-index:600;
+  background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transform:translateY(10px); transition:all .4s var(--ease); box-shadow:var(--shadow-mid);
+}
+#back-top.show{opacity:1; pointer-events:auto; transform:none;}
+#back-top:hover{transform:translateY(-4px);}
+
+/* search overlay */
+#search-overlay{
+  position:fixed; inset:0; z-index:1000; background:rgba(10,25,20,.55); backdrop-filter:blur(6px);
+  display:flex; align-items:flex-start; justify-content:center; padding-top:14vh;
+  opacity:0; pointer-events:none; transition:opacity .35s var(--ease);
+}
+#search-overlay.show{opacity:1; pointer-events:auto;}
+.search-box{width:min(600px,88vw); background:var(--surface-solid); border-radius:20px; padding:8px; box-shadow:var(--shadow-strong);}
+.search-box input{width:100%; padding:18px 20px; border:none; background:transparent; font-size:17px; color:var(--text); font-family:var(--font-body);}
+.search-box input:focus{outline:none;}
+.search-results{max-height:340px; overflow-y:auto; padding:6px;}
+.search-result{padding:14px 16px; border-radius:12px; font-size:14px; transition:background .2s;}
+.search-result:hover{background:var(--bg-alt);}
+.search-result span{display:block; font-size:11.5px; color:var(--text-mute); margin-top:2px;}
+
+/* custom cursor (desktop only) */
+.cursor-dot{position:fixed; width:8px; height:8px; border-radius:50%; background:var(--accent); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:transform .15s;}
+.cursor-ring{position:fixed; width:34px; height:34px; border-radius:50%; border:1.5px solid var(--accent); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:transform .18s var(--ease), width .3s, height .3s, opacity .3s;}
+
+/* loader */
+#loader{position:fixed; inset:0; z-index:10000; background:var(--emerald-900); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:20px; transition:opacity .8s var(--ease), visibility .8s;}
+#loader.hide{opacity:0; visibility:hidden;}
+.loader-mark{width:64px; height:64px; position:relative;}
+.loader-mark svg{animation:spin 2.2s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#loader p{color:var(--gold-300); font-family:var(--font-display); font-size:15px; letter-spacing:.05em;}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+/* responsive */
+@media(max-width:980px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .concept-grid{grid-template-columns:1fr;}
+  .db-wrap{grid-template-columns:1fr;}
+  .hats-grid{grid-template-columns:repeat(2,1fr);}
+  .cursor-dot,.cursor-ring{display:none;}
+}
+@media(max-width:680px){
+  .nav-links{display:none;}
+  .nav-toggle{display:flex; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background:var(--surface); border:1px solid var(--border);}
+  .grid-4,.grid-3,.grid-2{grid-template-columns:1fr;}
+  .hats-grid{grid-template-columns:1fr;}
+  .section{padding:90px 0;}
+  .brace-wrap{flex-direction:column;}
+  .stat-row{gap:30px;}
+  .footer-top{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-mark">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="26" stroke="#C9A24B" stroke-width="2" stroke-dasharray="8 10" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="16" stroke="#EAD6A0" stroke-width="1.4" stroke-dasharray="4 7"/>
+    </svg>
+  </div>
+  <p>Menyediakan Persekitaran Pembelajaran…</p>
+</div>
+
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<div id="progress-bar"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="brand"><span class="dot"></span> Tiang Agama</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="profil.html">Pengenalan Diri</a>
+    <a href="#intro">Pengenalan</a>
+    <a href="#concept">Konsep Solat</a>
+    <a href="#tools">Alat Berfikir</a>
+    <a href="#kppb">KPPB</a>
+    <a href="#interactive">Interaktif</a>
+    <a href="#ai-helper">Rakan Mengajar</a>
+    <a href="#reflection">Refleksi</a>
+    <a href="#references">Rujukan</a>
+  </div>
+  <div class="nav-actions">
+    <button id="search-toggle" aria-label="Cari">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    </button>
+    <button id="theme-toggle" aria-label="Tukar tema">
+      <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
+    </button>
+    <button class="nav-toggle" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay">
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="Cari topik — cth: Ruku', Six Hats, 6C, Rujukan…">
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <svg class="hero-pattern" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="geo" width="120" height="120" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="var(--emerald-500)" stroke-width="1" opacity="0.35">
+            <path d="M60 0 L120 60 L60 120 L0 60 Z"/>
+            <circle cx="60" cy="60" r="26"/>
+            <path d="M60 34 L86 60 L60 86 L34 60 Z"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="1200" height="800" fill="url(#geo)"/>
+    </svg>
+    <div class="gridscan-bg" id="gridscan-bg"></div>
+  </div>
+
+  <svg class="mosque-silhouette" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet">
+    <path d="M0,260 L0,190 Q60,190 60,140 Q60,90 100,90 Q140,90 140,140 Q140,190 200,190 L260,190 Q260,120 300,80 Q330,50 340,10 L345,60 Q400,90 400,160 L400,190 L470,190 Q470,150 520,150 Q570,150 570,190 L630,190 Q630,150 680,150 Q730,150 730,190 L800,190 L800,160 Q800,90 855,60 L860,10 Q870,50 900,80 Q940,120 940,190 L1000,190 L1000,140 Q1000,90 1040,90 Q1080,90 1080,140 Q1080,190 1140,190 Q1200,190 1200,260 Z"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-arabic reveal">إِنَّ الصَّلَاةَ عِمَادُ الدِّينِ</div>
+    <h1 class="hero-title reveal">Solat Sebagai <em>Tiang Agama</em></h1>
+    <p class="hero-subtitle reveal">Persekitaran Pembelajaran Digital Bermakna — mengaplikasikan Alat Kemahiran Berfikir dalam Pembelajaran Bermakna (KPPB) untuk memahami solat secara mendalam, reflektif, dan bersepadu.</p>
+    <div class="hero-ctas reveal">
+      <a href="#tools" class="btn btn-primary">Explore Learning</a>
+      <a href="#intro" class="btn btn-ghost">Start Journey</a>
+    </div>
+    <div class="arc-five reveal" id="arc-five">
+      <!-- built by JS -->
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="mouse"></div>
+    <span>Skrol ke bawah</span>
+  </div>
+</header>
+
+<!-- SECTION 1: INTRODUCTION -->
+<section class="section" id="intro">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pengenalan</div>
+      <h2>Mengapa Solat Perlu Difahami Secara Bermakna</h2>
+      <p class="lede">Solat bukan sekadar rutin ibadah harian — ia adalah tiang yang menegakkan keseluruhan struktur agama. Bagi pelajar universiti, penguasaan konsep solat secara mendalam membina disiplin, ketenangan minda, dan hubungan yang konsisten dengan Allah SWT di tengah kesibukan akademik.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:70px; align-items:start;">
+      <div class="card reveal" style="padding:32px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Definisi</div>
+        <h3 style="font-size:20px; margin-bottom:12px;">Apa itu Solat?</h3>
+        <p style="font-size:14.5px;">Solat dari segi bahasa bermaksud doa, manakala dari segi syarak ialah satu bentuk ibadah yang mengandungi perkataan dan perbuatan tertentu, dimulai dengan takbiratul ihram dan diakhiri dengan salam, mengikut syarat dan rukun yang telah ditetapkan oleh syarak.</p>
+      </div>
+      <div class="card reveal" style="padding:32px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Kepentingan</div>
+        <h3 style="font-size:20px; margin-bottom:12px;">Kedudukannya dalam Islam</h3>
+        <p style="font-size:14.5px;">Solat ialah rukun Islam kedua selepas syahadah, dan merupakan ibadah pertama yang akan dihisab di akhirat kelak. Ia membezakan seorang Muslim daripada golongan yang meninggalkannya, dan menjadi penanda aras kekuatan iman seseorang.</p>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-bottom:34px;">
+      <div class="eyebrow">Objektif Pembelajaran</div>
+      <h3>Selepas mengikuti modul ini, pelajar akan dapat:</h3>
+    </div>
+    <div class="grid grid-4 stagger" id="obj-grid">
+      <div class="card obj-card reveal" style="--i:0">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg></div>
+        <h4>Menghurai Konsep</h4>
+        <p>Menjelaskan definisi, dalil, dan hikmah solat secara tepat dan berstruktur.</p>
+      </div>
+      <div class="card obj-card reveal" style="--i:1">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h4>Mengaplikasi Alat Berfikir</h4>
+        <p>Menggunakan Peta Pemikiran, Six Thinking Hats dan CoRT untuk menganalisis solat.</p>
+      </div>
+      <div class="card obj-card reveal" style="--i:2">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19h16M4 15l4-4 4 3 5-6"/></svg></div>
+        <h4>Mengaitkan 6C</h4>
+        <p>Menghubungkan solat dengan kemahiran abad ke-21 dalam KPPB.</p>
+      </div>
+      <div class="card obj-card reveal" style="--i:3">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-4-8-7.5-8-12a8 8 0 0116 0c0 4.5-4 8-8 12z"/></svg></div>
+        <h4>Mengamalkan dalam Kehidupan</h4>
+        <p>Merefleksi dan mengaplikasikan solat sebagai amalan harian yang konsisten.</p>
+      </div>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat"><div class="num">5</div><div class="label">Waktu Solat Sehari</div></div>
+      <div class="stat"><div class="num">13</div><div class="label">Rukun Solat</div></div>
+      <div class="stat"><div class="num">6C</div><div class="label">Kemahiran KPPB</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">Alat Kemahiran Berfikir</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: CONCEPT OF SOLAT -->
+<section class="section section-alt" id="concept">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Konsep Solat</div>
+      <h2>Dalil, Jenis, dan Hikmah</h2>
+      <p class="lede">Memahami solat bermula daripada sumbernya yang paling asas: Al-Quran dan As-Sunnah, sebelum diperluas kepada jenis-jenis solat dan hikmah di sebaliknya.</p>
+    </div>
+
+    <div class="concept-grid">
+      <div>
+        <div class="card evidence-card reveal">
+          <div class="tag">Dalil Al-Quran</div>
+          <div class="arabic">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا</div>
+          <p class="trans">"Sesungguhnya solat itu adalah kewajipan yang ditentukan waktunya atas orang-orang yang beriman." (An-Nisa': 103)</p>
+        </div>
+        <div class="card evidence-card reveal">
+          <div class="tag">Dalil Hadith</div>
+          <div class="arabic" style="font-size:19px;">الصَّلَاةُ عِمَادُ الدِّينِ</div>
+          <p class="trans">Sabda Nabi ﷺ: "Solat itu adalah tiang agama, sesiapa yang mendirikannya maka dia telah mendirikan agama, dan sesiapa yang meninggalkannya maka dia telah meruntuhkan agama."</p>
+        </div>
+
+        <div class="card reveal" style="padding:28px; margin-top:26px;">
+          <h4 style="font-family:var(--font-body); font-size:16px; margin-bottom:14px;">Jenis-Jenis Solat</h4>
+          <div class="grid grid-2" style="gap:14px;">
+            <div style="padding:14px 16px; background:var(--bg-alt); border-radius:12px;"><strong style="font-size:13.5px;">Fardu Ain</strong><p style="font-size:12.5px; margin-top:4px;">5 waktu solat wajib individu</p></div>
+            <div style="padding:14px 16px; background:var(--bg-alt); border-radius:12px;"><strong style="font-size:13.5px;">Fardu Kifayah</strong><p style="font-size:12.5px; margin-top:4px;">Solat Jenazah</p></div>
+            <div style="padding:14px 16px; background:var(--bg-alt); border-radius:12px;"><strong style="font-size:13.5px;">Sunat Muakkad</strong><p style="font-size:12.5px; margin-top:4px;">Rawatib, Witir, Tarawih</p></div>
+            <div style="padding:14px 16px; background:var(--bg-alt); border-radius:12px;"><strong style="font-size:13.5px;">Sunat Ghairu Muakkad</strong><p style="font-size:12.5px; margin-top:4px;">Dhuha, Tahajud, Hajat</p></div>
+          </div>
+        </div>
+
+        <div class="card reveal" style="padding:22px; margin-top:26px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+            <div style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,var(--emerald-500),var(--emerald-800)); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; font-family:var(--font-display); font-weight:700; font-size:20px;">UAI</div>
+            <div>
+              <div style="font-weight:700; font-size:15px; color:var(--text);">Ustaz Azhar Idrus</div>
+              <div style="font-size:12.5px; color:var(--text-mute);">Penceramah Bebas &middot; Koleksi Kuliyyah "Solat"</div>
+            </div>
+          </div>
+          <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000;">
+            <iframe
+              src="https://www.youtube.com/embed/yGmOrNkDJd8"
+              title="Koleksi Kuliyyah Ustaz Azhar Idrus: SOLAT"
+              style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:12px; color:var(--text-mute);">Koleksi Kuliyyah Ustaz Azhar Idrus: "SOLAT" | 4K</span>
+            <div style="display:flex; gap:10px;">
+              <a href="https://www.youtube.com/watch?v=yGmOrNkDJd8" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:9px 16px; font-size:12.5px;">Tonton Video ↗</a>
+              <a href="https://www.youtube.com/ustazazharidrusofficial" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:9px 16px; font-size:12.5px;">Channel Rasmi ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px;">Garis Masa Hikmah</div>
+        <div class="timeline reveal">
+          <div class="tl-item">
+            <h4>Penyucian Jiwa</h4>
+            <p>Solat membersihkan hati daripada sifat mazmumah dan menanam ketenangan (sakinah) dalam diri.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Disiplin Waktu</h4>
+            <p>Lima waktu solat melatih pengurusan masa yang konsisten sepanjang hari.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Perpaduan Ummah</h4>
+            <p>Solat berjemaah memupuk semangat kesatuan dan kesamarataan sesama Muslim.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Pencegahan Kemungkaran</h4>
+            <p>"Sesungguhnya solat itu mencegah daripada perbuatan keji dan mungkar" (Al-Ankabut: 45).</p>
+          </div>
+          <div class="tl-item">
+            <h4>Persediaan Akhirat</h4>
+            <p>Amalan pertama yang dihisab, menjadi penentu kualiti amalan-amalan lain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: THINKING TOOLS -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Alat Kemahiran Berfikir</div>
+      <h2>Menganalisis Solat Melalui 7 Lensa Pemikiran</h2>
+      <p class="lede" style="margin:0 auto;">Setiap alat berfikir membuka sudut pandang baharu terhadap solat — daripada pengelasan konsep sehingga penilaian kritis.</p>
+    </div>
+
+    <div class="tt-tabs" id="tt-tabs">
+      <div class="tt-tab active" data-tab="circle">1 · Peta Bulatan</div>
+      <div class="tt-tab" data-tab="tree">2 · Peta Pokok</div>
+      <div class="tt-tab" data-tab="flow">3 · Peta Alir</div>
+      <div class="tt-tab" data-tab="brace">4 · Peta Kurungan</div>
+      <div class="tt-tab" data-tab="bubble">5 · Peta Buih Berganda</div>
+      <div class="tt-tab" data-tab="hats">6 · Six Thinking Hats</div>
+      <div class="tt-tab" data-tab="cort">7 · CoRT</div>
+    </div>
+
+    <!-- CIRCLE MAP -->
+    <div class="tt-panel active" data-panel="circle">
+      <div class="tt-intro reveal">
+        <h4>Peta Bulatan (Circle Map)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Peta Bulatan ialah salah satu daripada lapan Peta Pemikiran i-THINK, berbentuk dua bulatan sepusat — konsep utama diletakkan di bulatan dalam, manakala idea, fakta atau maklumat berkaitan disusun di bulatan luar sebagai konteksnya.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk sumbang saran (brainstorming) dan memaparkan pengetahuan sedia ada murid mengenai sesuatu topik sebelum pembelajaran baharu diperkenalkan.</p></div>
+      </div>
+      <div class="circle-map" id="circle-map">
+        <div class="cm-ring"></div>
+        <div class="cm-center"><span>SOLAT</span></div>
+      </div>
+    </div>
+
+    <!-- TREE MAP -->
+    <div class="tt-panel" data-panel="tree">
+      <div class="tt-intro reveal">
+        <h4>Peta Pokok (Tree Map)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Peta Pokok menyusun maklumat mengikut struktur hierarki — bermula daripada tajuk utama di bahagian atas, bercabang kepada kategori utama, dan seterusnya kepada butiran sokongan di bawahnya, seperti bentuk sebatang pokok.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk mengklasifikasi dan mengelompokkan idea atau maklumat mengikut kategori tertentu, bagi memudahkan murid memahami struktur dan hubungan sesuatu konsep secara menyeluruh.</p></div>
+      </div>
+      <p style="text-align:center; margin-bottom:30px; font-size:13.5px;">Klik setiap kotak untuk membuka butiran.</p>
+      <div class="tree-map">
+        <div class="tree-node">SOLAT</div>
+        <div class="tree-branch-line"></div>
+        <div class="tree-level">
+          <div class="card tree-leaf" data-leaf="1">
+            <h5>Syarat Wajib</h5>
+            <div class="tree-leaf-detail"><ul><li>Islam</li><li>Baligh</li><li>Berakal</li><li>Suci daripada haid &amp; nifas</li></ul></div>
+          </div>
+          <div class="card tree-leaf" data-leaf="2">
+            <h5>Syarat Sah</h5>
+            <div class="tree-leaf-detail"><ul><li>Suci daripada hadas</li><li>Suci pakaian, badan, tempat</li><li>Menutup aurat</li><li>Menghadap kiblat</li><li>Masuk waktu solat</li></ul></div>
+          </div>
+          <div class="card tree-leaf" data-leaf="3">
+            <h5>Rukun Solat</h5>
+            <div class="tree-leaf-detail"><ul><li>Niat &amp; Takbiratul Ihram</li><li>Berdiri (bagi yang mampu)</li><li>Ruku', Iktidal, Sujud</li><li>Tahiyat akhir &amp; Salam</li><li>Tertib</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOW MAP -->
+    <div class="tt-panel" data-panel="flow">
+      <div class="tt-intro reveal">
+        <h4>Peta Alir (Flow Map)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Peta Alir memaparkan urutan peristiwa, langkah atau prosedur secara berturutan, dihubungkan dengan anak panah atau penyambung dari satu peringkat ke peringkat seterusnya.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk menggambarkan turutan proses, peringkat sesuatu kejadian, atau langkah demi langkah bagi sesuatu prosedur, supaya lebih mudah difahami dan diikuti.</p></div>
+      </div>
+      <div class="flow-map" id="flow-map">
+        <div class="card flow-step" data-step="0"><div class="fn">١</div><div><h5>Wuduk</h5><p>Menyucikan diri sebelum solat.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="1"><div class="fn">٢</div><div><h5>Niat</h5><p>Berazam dalam hati untuk menunaikan solat.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="2"><div class="fn">٣</div><div><h5>Takbiratul Ihram</h5><p>Mengangkat takbir "Allahu Akbar" sebagai permulaan.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="3"><div class="fn">٤</div><div><h5>Berdiri &amp; Al-Fatihah</h5><p>Membaca surah Al-Fatihah dengan tertib.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="4"><div class="fn">٥</div><div><h5>Ruku'</h5><p>Membongkok dengan tenang membaca tasbih.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="5"><div class="fn">٦</div><div><h5>Iktidal</h5><p>Bangun daripada ruku' dalam keadaan tegak.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="6"><div class="fn">٧</div><div><h5>Sujud</h5><p>Meletak dahi ke bumi, simbol ketundukan tertinggi.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="7"><div class="fn">٨</div><div><h5>Tahiyat</h5><p>Duduk membaca selawat dan penyaksian syahadah.</p></div></div>
+        <div class="flow-connector"></div>
+        <div class="card flow-step" data-step="8"><div class="fn">٩</div><div><h5>Salam</h5><p>Menamatkan solat dengan salam ke kanan dan kiri.</p></div></div>
+      </div>
+    </div>
+
+    <!-- BRACE MAP -->
+    <div class="tt-panel" data-panel="brace">
+      <div class="tt-intro reveal">
+        <h4>Peta Kurungan (Brace Map)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Peta Kurungan menggunakan simbol dakap untuk memecahkan sesuatu perkara keseluruhan (whole) kepada bahagian-bahagian kecil (parts) dan sub-bahagiannya secara berperingkat.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk menganalisis struktur fizikal atau komponen sesuatu objek, konsep atau sistem, dengan menunjukkan hubungan antara keseluruhan dan bahagian-bahagiannya.</p></div>
+      </div>
+      <div class="brace-wrap" style="justify-content:center;">
+        <div class="brace-root">SOLAT</div>
+        <svg class="brace-svg" width="60" height="360" viewBox="0 0 60 360"><path d="M6 20 Q40 20 40 90 Q40 170 55 180 Q40 190 40 270 Q40 340 6 340" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
+        <div class="brace-list">
+          <div class="card brace-item reveal"><h5>Pergerakan</h5><p>Berdiri, ruku', sujud, duduk — susunan fizikal yang tertib.</p></div>
+          <div class="card brace-item reveal"><h5>Bacaan</h5><p>Al-Fatihah, tasbih, tahiyat, selawat, dan doa.</p></div>
+          <div class="card brace-item reveal"><h5>Syarat</h5><p>Wuduk, menutup aurat, menghadap kiblat, masuk waktu.</p></div>
+          <div class="card brace-item reveal"><h5>Adab</h5><p>Khusyuk, tenang, tidak tergesa-gesa, menjaga pandangan.</p></div>
+          <div class="card brace-item reveal"><h5>Manfaat</h5><p>Ketenangan jiwa, disiplin waktu, pencegahan kemungkaran.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOUBLE BUBBLE -->
+    <div class="tt-panel" data-panel="bubble">
+      <div class="tt-intro reveal">
+        <h4>Peta Buih Berganda (Double Bubble Map)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Peta Buih Berganda terdiri daripada dua buih utama di kiri dan kanan yang mewakili dua perkara berbeza, dihubungkan dengan buih-buih kecil di tengah bagi ciri yang dikongsi bersama, serta buih di luar bagi ciri unik masing-masing.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk membanding beza (compare and contrast) dua idea, konsep atau perkara dengan mengenal pasti persamaan dan perbezaan antara kedua-duanya secara jelas.</p></div>
+      </div>
+      <div class="db-wrap">
+        <div class="db-side">
+          <div class="db-title solat">Solat</div>
+          <div class="card db-unique">Melibatkan pergerakan fizikal (ruku', sujud)</div>
+          <div class="card db-unique">Dilakukan 5 kali sehari pada waktu tertentu</div>
+          <div class="card db-unique">Perlu wuduk &amp; menghadap kiblat</div>
+        </div>
+        <div class="db-shared">
+          <div class="item">Rukun Islam</div>
+          <div class="item">Membentuk disiplin diri</div>
+          <div class="item">Mendekatkan diri kepada Allah</div>
+          <div class="item">Melatih kesabaran</div>
+        </div>
+        <div class="db-side">
+          <div class="db-title puasa">Puasa</div>
+          <div class="card db-unique">Menahan diri dari makan, minum &amp; nafsu</div>
+          <div class="card db-unique">Tempoh sepanjang hari (Subuh–Maghrib)</div>
+          <div class="card db-unique">Wajib pada bulan Ramadan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIX HATS -->
+    <div class="tt-panel" data-panel="hats">
+      <div class="tt-intro reveal">
+        <h4>Six Thinking Hats (Enam Topi Pemikiran)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Dicipta oleh Dr Edward de Bono, kaedah ini menggunakan enam topi khayalan berlainan warna — putih, merah, kuning, hitam, hijau dan biru — yang setiap satunya mewakili satu cara atau sudut pemikiran yang berbeza.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk meluaskan perspektif pemikiran secara selari (parallel thinking), membolehkan individu atau kumpulan meneliti sesuatu isu daripada pelbagai sudut sebelum membuat penilaian atau keputusan yang lebih seimbang.</p></div>
+      </div>
+      <p style="text-align:center; margin-bottom:30px; font-size:13.5px;">Tuding tetikus ke atas setiap kad topi untuk melihat perspektifnya.</p>
+      <div class="hats-grid" id="hats-grid"></div>
+    </div>
+
+    <!-- CORT -->
+    <div class="tt-panel" data-panel="cort">
+      <div class="tt-intro reveal">
+        <h4>CoRT (Cognitive Research Trust)</h4>
+        <div class="tt-intro-row"><span class="tt-label">Huraian</span><p>Alat CoRT turut dicipta oleh Dr Edward de Bono dan mengandungi enam bahagian teknik berfikir eksplisit seperti PMI, CAF, AGO, C&amp;S, FIP dan APC, yang setiap satunya membimbing langkah pemikiran secara berstruktur.</p></div>
+        <div class="tt-intro-row"><span class="tt-label">Fungsi</span><p>Digunakan untuk melatih murid berfikir secara lebih meluas, teliti dan sistematik — meliputi penilaian, pertimbangan faktor, penetapan matlamat, akibat tindakan, keutamaan dan penjanaan alternatif — sebelum membuat keputusan atau menyelesaikan masalah.</p></div>
+      </div>
+      <div id="cort-accordion"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3B: KEMAHIRAN BELAJAR -->
+<section class="section section-alt" id="kemahiran-belajar">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Kemahiran Belajar</div>
+      <h2>Maksud &amp; Kepentingan Kemahiran Belajar</h2>
+      <p class="lede">Sebelum sesuatu alat berfikir dapat digunakan dengan berkesan, pelajar perlu terlebih dahulu menguasai kemahiran belajar yang kukuh sebagai asas kepada keseluruhan proses pembelajaran bermakna.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:60px; align-items:start;">
+      <div class="card reveal" style="padding:32px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Definisi</div>
+        <h3 style="font-size:20px; margin-bottom:12px;">Apa itu Kemahiran Belajar?</h3>
+        <p style="font-size:14.5px;">Kemahiran belajar ialah satu set teknik, strategi dan pendekatan sistematik yang digunakan oleh seseorang pelajar untuk memperoleh, memproses, memahami, mengingat dan mengaplikasikan ilmu secara berkesan. Ia merangkumi aspek seperti pengurusan masa, teknik mencatat nota, kaedah mengingat dan mengulang kaji, serta strategi berfikir secara kritis dan kreatif.</p>
+      </div>
+      <div class="card reveal" style="padding:32px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Konteks</div>
+        <h3 style="font-size:20px; margin-bottom:12px;">Hubungan dengan Modul Ini</h3>
+        <p style="font-size:14.5px;">Dalam konteks modul "Solat Sebagai Tiang Agama" ini, kemahiran belajar menjadi asas kepada penggunaan Alat Kemahiran Berfikir dan pencapaian enam kemahiran KPPB — membolehkan pelajar bukan sekadar menghafal fakta, tetapi benar-benar memahami dan menghayati ilmu yang dipelajari.</p>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-bottom:34px;">
+      <div class="eyebrow">4 Kepentingan</div>
+      <h3>Mengapa Kemahiran Belajar Penting kepada Pelajar?</h3>
+    </div>
+    <div class="grid grid-4 stagger" id="study-skills-grid">
+      <div class="card obj-card reveal" style="--i:0">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h4>Meningkatkan Kecekapan Pembelajaran</h4>
+        <p>Membantu pelajar mengurus masa dan tenaga dengan lebih cekap, sekali gus mengurangkan pembaziran usaha semasa belajar.</p>
+      </div>
+      <div class="card obj-card reveal" style="--i:1">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/></svg></div>
+        <h4>Membina Pemikiran Kritis &amp; Kreatif</h4>
+        <p>Melatih minda untuk menganalisis, menilai dan menjana idea baharu, bukan sekadar menerima maklumat secara pasif.</p>
+      </div>
+      <div class="card obj-card reveal" style="--i:2">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg></div>
+        <h4>Meningkatkan Prestasi Akademik</h4>
+        <p>Pelajar yang menguasai kemahiran belajar cenderung memahami kandungan dengan lebih mendalam dan mengekalkan ingatan lebih lama.</p>
+      </div>
+      <div class="card obj-card reveal" style="--i:3">
+        <div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h4>Membentuk Pembelajaran Sepanjang Hayat</h4>
+        <p>Menyediakan pelajar dengan kebolehan untuk terus belajar secara berdikari sepanjang hayat, jauh melangkaui bilik kuliah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: KPPB / 6C -->
+<section class="section section-alt" id="kppb">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Pembelajaran Bermakna</div>
+      <h2>Solat &amp; Enam Kemahiran KPPB</h2>
+      <p class="lede" style="margin:0 auto;">Setiap dimensi solat secara langsung membina kemahiran abad ke-21 yang menjadi teras Kerangka Pembelajaran &amp; Pemudahcaraan Berkualiti (KPPB).</p>
+    </div>
+    <div class="grid grid-3 stagger" id="c6-grid"></div>
+  </div>
+</section>
+
+<!-- SECTION 5: INTERACTIVE LEARNING -->
+<section class="section" id="interactive">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Aktiviti Interaktif</div>
+      <h2>Belajar Sambil Bermain</h2>
+      <p class="lede" style="margin:0 auto;">Platform digital berikut disepadukan untuk mengukuhkan pemahaman melalui pelbagai mod interaksi.</p>
+    </div>
+    <div class="grid grid-4 stagger" id="tools-grid"></div>
+  </div>
+</section>
+
+<!-- SECTION 5B: AI TEACHING COMPANION (GEMINI) -->
+<section class="section section-alt" id="ai-helper">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Rakan Membantu Mengajar</div>
+      <h2>Tanya Rakan AI Tentang Solat</h2>
+      <p class="lede" style="margin:0 auto;">Rakan AI ini dikuasakan oleh Gemini AI (Google) dan disediakan khas untuk membantu menjawab sebarang persoalan berkaitan solat — dari rukun, syarat, tatacara, hingga hikmah dan pengamalannya dalam kehidupan seharian. Anda boleh berbual terus di sini, atau klik butang "Buka Rakan Solat AI di Gemini" untuk menggunakan Gem khas yang telah disediakan.</p>
+    </div>
+
+    <div class="card ai-chat reveal">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <span class="ai-dot"></span>
+          <div>
+            <h4>Rakan Solat AI</h4>
+            <p>Dikuasakan oleh Gemini AI &middot; sedia membantu 24/7</p>
+          </div>
+        </div>
+        <button type="button" id="ai-key-toggle" class="btn btn-ghost ai-key-btn">Tetapan API Key</button>
+        <a href="https://gemini.google.com/gem/15rL4s6PxXCMnFoTimfNuaJnaTlPXunTD?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary ai-gem-btn">Buka Rakan Solat AI di Gemini</a>
+      </div>
+
+      <div class="ai-key-panel" id="ai-key-panel">
+        <p>Untuk mengaktifkan Rakan AI ini, masukkan Gemini API Key anda (percuma dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>). Key disimpan hanya di dalam pelayar anda sendiri (localStorage) dan tidak dihantar ke mana-mana pelayan lain.</p>
+        <div class="ai-key-row">
+          <input type="password" id="ai-key-input" placeholder="Tampal Gemini API Key anda di sini…">
+          <button type="button" class="btn btn-primary" id="ai-key-save">Simpan</button>
+        </div>
+        <p class="ai-key-status" id="ai-key-status">Status: API Key belum ditetapkan.</p>
+      </div>
+
+      <div class="ai-messages" id="ai-messages">
+        <div class="ai-msg ai-msg-bot">
+          <div class="ai-msg-bubble">Assalamualaikum! Saya Rakan AI anda 🤲. Tanya saya apa-apa sahaja tentang solat — contohnya rukun solat, cara qada', solat jamak &amp; qasar, atau hikmah di sebalik setiap gerakan.</div>
+        </div>
+      </div>
+
+      <div class="ai-chips" id="ai-chips">
+        <button type="button" class="ai-chip">Apakah rukun-rukun solat?</button>
+        <button type="button" class="ai-chip">Bagaimana cara solat jamak qasar?</button>
+        <button type="button" class="ai-chip">Apakah hikmah solat lima waktu?</button>
+        <button type="button" class="ai-chip">Bila solat seseorang dikira batal?</button>
+      </div>
+
+      <form class="ai-input-row" id="ai-form">
+        <textarea id="ai-input" rows="1" placeholder="Taip soalan berkaitan solat di sini…" required></textarea>
+        <button type="submit" class="btn btn-primary" id="ai-send">Hantar</button>
+      </form>
+      <p class="save-note">Nota: Rakan AI boleh tersilap. Sentiasa rujuk guru, ustaz/ustazah atau sumber rasmi untuk isu hukum hakam yang lebih terperinci.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: REAL WORLD SCENARIOS -->
+<section class="section section-alt" id="scenario">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Aplikasi Dunia Sebenar</div>
+      <h2>Kajian Kes Kehidupan Pelajar</h2>
+      <p class="lede" style="margin:0 auto;">Renungkan senario berikut dan tuliskan respons anda pada ruang yang disediakan.</p>
+    </div>
+    <div class="grid grid-2" id="scenario-grid"></div>
+  </div>
+</section>
+
+<!-- SECTION 7: MULTIMEDIA -->
+<section class="section" id="multimedia">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Multimedia</div>
+      <h2>Sumber Visual &amp; Audio</h2>
+      <p class="lede" style="margin:0 auto;">Pelbagai medium digunakan untuk memperkaya pengalaman pembelajaran secara multisensori.</p>
+    </div>
+    <div class="grid grid-4 stagger" id="media-grid"></div>
+  </div>
+</section>
+
+<!-- SECTION 8: JUSTIFICATION -->
+<section class="section section-alt" id="justification">
+  <div class="container">
+    <div class="concept-grid">
+      <div>
+        <div class="section-head reveal">
+          <div class="eyebrow">Justifikasi</div>
+          <h2>Mengapa Alat Berfikir Memperkukuh Pembelajaran</h2>
+          <p class="lede">Penggunaan alat kemahiran berfikir bukan sekadar hiasan pedagogi — ia disokong oleh teori pembelajaran yang mantap.</p>
+        </div>
+      </div>
+      <div>
+        <div class="theory-row reveal"><div class="theory-num">01</div><div><h4>Pembelajaran Visual (Dual Coding)</h4><p>Peta pemikiran menggabungkan maklumat verbal dan visual, memudahkan pengekodan dan pengekalan maklumat dalam ingatan jangka panjang.</p></div></div>
+        <div class="theory-row reveal"><div class="theory-num">02</div><div><h4>Beban Kognitif (Cognitive Load Theory)</h4><p>Menganjurkan maklumat kompleks seperti rukun solat ke dalam struktur grafik mengurangkan beban kognitif intrinsik pelajar.</p></div></div>
+        <div class="theory-row reveal"><div class="theory-num">03</div><div><h4>Pembelajaran Bermakna (Ausubel)</h4><p>Mengaitkan konsep baharu (solat) dengan struktur kognitif sedia ada pelajar menghasilkan kefahaman yang lebih tahan lama.</p></div></div>
+        <div class="theory-row reveal"><div class="theory-num">04</div><div><h4>Penyusunan Pengetahuan (Schema Theory)</h4><p>Peta pokok dan peta kurungan membantu pelajar membina skema hierarki yang tersusun tentang solat.</p></div></div>
+        <div class="theory-row reveal"><div class="theory-num">05</div><div><h4>Pemikiran Kritis (Bloom's Taxonomy)</h4><p>Six Thinking Hats dan CoRT menggalakkan penilaian, analisis dan sintesis — aras kognitif tertinggi dalam Taksonomi Bloom.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: SELF REFLECTION -->
+<section class="section" id="reflection">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Refleksi Kendiri</div>
+      <h2>Jurnal Pembelajaran Saya</h2>
+      <p class="lede" style="margin:0 auto;">Luangkan masa untuk merenung perjalanan pembelajaran anda. Tulisan ini disimpan hanya semasa sesi ini.</p>
+    </div>
+    <div class="card journal reveal">
+      <div class="journal-q">
+        <label><span>01</span>Apakah yang telah saya pelajari?</label>
+        <textarea class="reflect-input" rows="3" placeholder="Tuliskan refleksi anda di sini…"></textarea>
+      </div>
+      <div class="journal-q">
+        <label><span>02</span>Cabaran apakah yang saya hadapi sepanjang pembelajaran ini?</label>
+        <textarea class="reflect-input" rows="3" placeholder="Tuliskan refleksi anda di sini…"></textarea>
+      </div>
+      <div class="journal-q">
+        <label><span>03</span>Bagaimana projek ini meningkatkan kefahaman saya?</label>
+        <textarea class="reflect-input" rows="3" placeholder="Tuliskan refleksi anda di sini…"></textarea>
+      </div>
+      <div class="journal-q">
+        <label><span>04</span>Bagaimana saya akan mengamalkan solat dalam kehidupan seharian?</label>
+        <textarea class="reflect-input" rows="3" placeholder="Tuliskan refleksi anda di sini…"></textarea>
+      </div>
+      <div class="journal-save">
+        <button class="btn btn-primary" id="journal-save-btn">Simpan Refleksi</button>
+      </div>
+      <p class="save-note" id="journal-note">Nota: refleksi disimpan buat sementara dalam sesi pelayar ini sahaja.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: DIGITAL ETHICS -->
+<section class="section section-alt" id="ethics">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Etika Digital</div>
+      <h2>Integriti Akademik &amp; Etika Kandungan</h2>
+    </div>
+    <div class="card reveal" style="padding:10px 32px;">
+      <div class="ethics-list" id="ethics-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: REFERENCES -->
+<section class="section" id="references">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Rujukan</div>
+      <h2>Senarai Rujukan (APA Edisi ke-7)</h2>
+    </div>
+    <div class="card reveal" style="padding:10px 32px;">
+      <div id="ref-list"></div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:80px;">
+      <div class="eyebrow">Soalan Lazim</div>
+      <h2>FAQ</h2>
+    </div>
+    <div class="card reveal" style="padding:10px 32px;">
+      <div id="faq-list"></div>
+    </div>
+  </div>
+</section>
+
+<button id="back-top" aria-label="Kembali ke atas">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">Tiang Agama <p>Persekitaran Pembelajaran Digital Bermakna — hasil kerja kursus akademik yang menggabungkan Alat Kemahiran Berfikir dan Pembelajaran Bermakna (KPPB).</p></div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Navigasi</h5>
+          <a href="#intro">Pengenalan</a>
+          <a href="#concept">Konsep Solat</a>
+          <a href="#tools">Alat Berfikir</a>
+          <a href="#kppb">KPPB</a>
+        </div>
+        <div class="footer-col">
+          <h5>Sumber</h5>
+          <a href="#interactive">Aktiviti Interaktif</a>
+          <a href="#multimedia">Multimedia</a>
+          <a href="#references">Rujukan</a>
+          <a href="#ethics">Etika Digital</a>
+        </div>
+        <div class="footer-col">
+          <h5>Projek</h5>
+          <a href="#reflection">Jurnal Refleksi</a>
+          <a href="#justification">Justifikasi</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tugasan Akademik — Persekitaran Pembelajaran Digital Bermakna.</span>
+      <span>Dibina untuk tujuan pendidikan.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   LOADER
+=============================================================== */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'), 600);
+});
+
+/* ============================================================
+   CUSTOM CURSOR
+=============================================================== */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+if(window.matchMedia('(pointer:fine)').matches){
+  window.addEventListener('mousemove', e=>{
+    dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px';
+    ring.style.left = e.clientX+'px'; ring.style.top = e.clientY+'px';
+  });
+  document.querySelectorAll('a,button,.card,.tt-tab').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>{ring.style.width='50px'; ring.style.height='50px'; ring.style.opacity='.5';});
+    el.addEventListener('mouseleave', ()=>{ring.style.width='34px'; ring.style.height='34px'; ring.style.opacity='1';});
+  });
+} else { dot.style.display='none'; ring.style.display='none'; }
+
+/* ============================================================
+   PROGRESS BAR + NAVBAR SCROLL STATE + BACK TO TOP
+=============================================================== */
+const progressBar = document.getElementById('progress-bar');
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progressBar.style.width = pct+'%';
+  navbar.classList.toggle('scrolled', h.scrollTop>40);
+  backTop.classList.toggle('show', h.scrollTop>600);
+});
+backTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============================================================
+   DARK MODE
+=============================================================== */
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+let isDark = false;
+themeToggle.addEventListener('click', ()=>{
+  isDark = !isDark;
+  document.documentElement.classList.toggle('dark', isDark);
+  themeIcon.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    : '<path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/>';
+});
+
+/* ============================================================
+   SCROLL REVEAL (IntersectionObserver)
+=============================================================== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+},{threshold:0.15});
+document.querySelectorAll('.reveal, .reveal-scale').forEach(el=>io.observe(el));
+
+/* ============================================================
+   ARC OF FIVE — hero signature element (5 daily prayers)
+=============================================================== */
+(function buildArc(){
+  const wrap = document.getElementById('arc-five');
+  const prayers = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
+  const w=560,h=170,cx=280,cy=175,r=210;
+  let svg = `<svg viewBox="0 0 ${w} ${h}">`;
+  svg += `<path d="M20 165 A210 210 0 0 1 540 165" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 6"/>`;
+  const pts = [];
+  prayers.forEach((p,i)=>{
+    const angle = Math.PI - (i/(prayers.length-1))*Math.PI;
+    const x = cx + r*Math.cos(angle);
+    const y = cy - r*Math.sin(angle)*0.72;
+    pts.push({x,y,p});
+  });
+  pts.forEach((pt,i)=>{
+    svg += `<g class="arc-point" data-i="${i}"><circle cx="${pt.x}" cy="${pt.y}" r="10"/><text x="${pt.x}" y="${pt.y+28}" text-anchor="middle">${pt.p}</text></g>`;
+  });
+  svg += `</svg>`;
+  wrap.innerHTML = svg;
+  let active = 0;
+  setInterval(()=>{
+    wrap.querySelectorAll('.arc-point').forEach(el=>el.classList.remove('active'));
+    wrap.querySelector(`.arc-point[data-i="${active}"]`).classList.add('active');
+    active = (active+1)%prayers.length;
+  }, 1400);
+})();
+
+/* ============================================================
+   CIRCLE MAP — nodes around SOLAT
+=============================================================== */
+(function buildCircleMap(){
+  const holder = document.getElementById('circle-map');
+  const concepts = ['Disiplin','Ibadah','Iman','Tanggungjawab','Peribadi Mulia','Pengurusan Masa','Hubungan dengan Allah'];
+  const colors = ['var(--emerald-500)','var(--gold-500)','var(--emerald-700)','var(--gold-600)','var(--emerald-400)','var(--gold-400)','var(--emerald-800)'];
+  const n = concepts.length;
+  const radius = 200;
+  concepts.forEach((c,i)=>{
+    const angle = (i/n)*2*Math.PI - Math.PI/2;
+    const x = 50 + (radius/560*100)*Math.cos(angle);
+    const y = 50 + (radius/560*100)*Math.sin(angle);
+    const node = document.createElement('div');
+    node.className='card cm-node reveal-scale';
+    node.style.left = x+'%'; node.style.top = y+'%';
+    node.style.borderColor = colors[i];
+    node.innerHTML = `<span>${c}</span>`;
+    holder.appendChild(node);
+    io.observe(node);
+    setTimeout(()=>node.classList.add('in'), 100+i*90);
+  });
+})();
+
+/* ============================================================
+   TREE MAP — expandable leaves
+=============================================================== */
+document.querySelectorAll('.tree-leaf').forEach(leaf=>{
+  leaf.addEventListener('click', ()=>leaf.classList.toggle('open'));
+});
+
+/* ============================================================
+   FLOW MAP — reveal on scroll sequentially
+=============================================================== */
+const flowSteps = document.querySelectorAll('.flow-step');
+const flowIO = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); } });
+},{threshold:0.4});
+flowSteps.forEach(s=>flowIO.observe(s));
+
+/* ============================================================
+   TABS — thinking tools
+=============================================================== */
+document.querySelectorAll('.tt-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tt-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tt-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.tt-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+/* ============================================================
+   SIX THINKING HATS
+=============================================================== */
+(function buildHats(){
+  const hats = [
+    {name:'Topi Putih', label:'Fakta', color:'#F2F2F2', text:'#1A2420', desc:'Solat difardukan 5 kali sehari, merangkumi 13 rukun yang mesti dipenuhi mengikut tertib.'},
+    {name:'Topi Merah', label:'Perasaan', color:'#C0392B', text:'#fff', desc:'Bagaimana perasaan tenang dan lapang dada dirasai selepas menunaikan solat dengan khusyuk?'},
+    {name:'Topi Kuning', label:'Manfaat', color:'#D4A017', text:'#fff', desc:'Solat mencegah kemungkaran, membina disiplin, dan mengukuhkan hubungan dengan Allah.'},
+    {name:'Topi Hitam', label:'Cabaran', color:'#1C1C1C', text:'#fff', desc:'Kesibukan kuliah, kelesuan, dan pengurusan masa yang lemah menjadi halangan utama pelajar.'},
+    {name:'Topi Hijau', label:'Idea Kreatif', color:'#1C7A56', text:'#fff', desc:'Guna aplikasi peringatan waktu solat dan bilik solat mudah alih di kampus sebagai penyelesaian.'},
+    {name:'Topi Biru', label:'Rumusan', color:'#2E5C8A', text:'#fff', desc:'Solat ialah ibadah teras yang memerlukan perancangan, kefahaman dan komitmen berterusan.'}
+  ];
+  const grid = document.getElementById('hats-grid');
+  hats.forEach(h=>{
+    const card = document.createElement('div');
+    card.className='hat-card reveal-scale';
+    card.innerHTML = `
+      <div class="hat-inner">
+        <div class="hat-face front" style="background:${h.color}; color:${h.text};">
+          <div class="hat-dot" style="background:${h.text};"></div>
+          <h5 style="color:${h.text};">${h.name}</h5>
+          <span style="color:${h.text};">${h.label}</span>
+        </div>
+        <div class="hat-face back"><p>${h.desc}</p></div>
+      </div>`;
+    grid.appendChild(card); io.observe(card);
+  });
+})();
+
+/* ============================================================
+   CoRT ACCORDION
+=============================================================== */
+(function buildCort(){
+  const items = [
+    {tag:'CoRT 1', name:"PMI — Plus, Minus, Interesting", desc:"Menilai solat berjemaah di masjid: Plus (pahala berganda, silaturahim), Minus (perlu meluangkan masa perjalanan), Interesting (peluang berkenalan dengan jemaah lain)."},
+    {tag:'CoRT 2', name:"CAF — Consider All Factors", desc:"Sebelum menetapkan waktu solat semasa perjalanan, pelajar perlu mempertimbangkan waktu, arah kiblat, tempat wuduk dan keselamatan."},
+    {tag:'CoRT 3', name:"AGO — Aims, Goals, Objectives", desc:"Matlamat menunaikan solat tepat waktu ialah membina disiplin diri dan mengelakkan kelalaian dalam ibadah."},
+    {tag:'CoRT 4', name:"C&S — Consequence and Sequel", desc:"Akibat jangka pendek meninggalkan solat ialah rasa bersalah; akibat jangka panjang ialah kelalaian iman yang berterusan."},
+    {tag:'CoRT 5', name:"FIP — First Important Priorities", desc:"Antara solat, tugasan kuliah dan rehat, keutamaan pertama diberikan kepada solat kerana ia adalah tanggungjawab agama."},
+    {tag:'CoRT 6', name:"APC — Alternatives, Possibilities, Choices", desc:"Jika terlepas waktu solat berjemaah, alternatifnya ialah solat qada' segera secara bersendirian tanpa melewatkannya lagi."}
+  ];
+  const holder = document.getElementById('cort-accordion');
+  items.forEach(it=>{
+    const el = document.createElement('div');
+    el.className='accordion-item';
+    el.innerHTML = `
+      <div class="accordion-head">
+        <div><span class="tag">${it.tag}</span><h5>${it.name}</h5></div>
+        <div class="accordion-plus"></div>
+      </div>
+      <div class="accordion-body"><p>${it.desc}</p></div>`;
+    el.querySelector('.accordion-head').addEventListener('click', ()=>el.classList.toggle('open'));
+    holder.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   6C GRID
+=============================================================== */
+(function build6C(){
+  const items = [
+    {l:'C', t:'Communication', d:'Bacaan solat yang jelas dan tertib melatih pelajar menyampaikan sesuatu dengan tepat dan bermakna.'},
+    {l:'C', t:'Collaboration', d:'Solat berjemaah menuntut kerjasama, mengikut imam, dan menjaga saf secara kolektif.'},
+    {l:'C', t:'Critical Thinking', d:'Memahami hikmah di sebalik setiap rukun solat melatih pemikiran analitikal pelajar.'},
+    {l:'C', t:'Creativity', d:'Mencari cara kreatif menunaikan solat tepat waktu di tengah jadual kuliah yang padat.'},
+    {l:'C', t:'Citizenship', d:'Solat berjemaah memupuk semangat tanggungjawab sosial dan perpaduan sesama komuniti.'},
+    {l:'C', t:'Character', d:'Kekhusyukan dan konsistensi solat membentuk keperibadian yang bertanggungjawab dan berdisiplin.'}
+  ];
+  const grid = document.getElementById('c6-grid');
+  items.forEach((it,i)=>{
+    const card=document.createElement('div');
+    card.className='card c6-card reveal'; card.style.setProperty('--i',i);
+    card.innerHTML = `<div class="c6-letter">${it.l}</div><div class="content"><h4>${it.t}</h4><p>${it.d}</p></div>`;
+    grid.appendChild(card); io.observe(card);
+  });
+})();
+
+/* ============================================================
+   INTERACTIVE TOOLS GRID
+=============================================================== */
+(function buildToolsGrid(){
+  const tools = [
+    {n:'Quizizz', d:'Kuiz pantas tentang rukun dan syarat solat.', l:'https://quizizz.com/admin/quiz/5fb66fd9d31853001eecaa44/rukun-solat'},
+    {n:'Wordwall', d:'Aktiviti padan-padan istilah solat secara interaktif.', l:'https://wordwall.net/resource/18159251/kuiz-kilat-syarat-wajib-solat-syarat-sah-solat-rukun-solat'},
+    {n:'Kahoot', d:'Pertandingan kuiz masa nyata dalam kumpulan.', l:'https://create.kahoot.it/details/kuiz-pengukuhan-rukun-solat/acfd5016-dfb1-481f-bc62-c349f5448da9'},
+    {n:'Google Form', d:'Borang penilaian kefahaman pelajar selepas modul.', l:'https://docs.google.com/forms/u/0/'},
+    {n:'Padlet', d:'Papan perkongsian idea &amp; refleksi pelajar.', l:'https://padlet.com/hamzah_syakirah/rukun-solat-hocxkge1dc1z'},
+    {n:'Canva', d:'Infografik rukun solat direka secara visual.', l:'https://www.canva.com/p/themytata/collections/AY0Zzz07_c37mGhcpAgnKg'},
+    {n:'YouTube', d:'Kuliyyah "Solat" oleh Ustaz Azhar Idrus.', l:'https://www.youtube.com/watch?v=yGmOrNkDJd8'},
+  ];
+  const grid = document.getElementById('tools-grid');
+  tools.forEach((t,i)=>{
+    const card=document.createElement('div');
+    card.className='card tool-card reveal'; card.style.setProperty('--i',i);
+    card.innerHTML = `<div class="tool-icon">${t.n[0]}</div><h4>${t.n}</h4><p>${t.d}</p><a class="tool-embed" href="${t.l}" target="_blank" rel="noopener noreferrer">Buka ${t.n} ↗</a>`;
+    grid.appendChild(card); io.observe(card);
+  });
+})();
+
+/* ============================================================
+   SCENARIO CARDS
+=============================================================== */
+(function buildScenarios(){
+  const data = [
+    {badge:'Kes 1', title:'Solat di Tengah Jadual Kuliah', body:'Seorang pelajar universiti sering terlepas waktu Zohor kerana kuliah berturut-turut tanpa rehat yang mencukupi.', q:'Apakah strategi yang boleh anda cadangkan supaya pelajar ini kekal menunaikan solat tepat waktu?'},
+    {badge:'Kes 2', title:'Subuh yang Diabaikan', body:'Seorang lagi pelajar gemar bermain permainan video sehingga lewat malam, menyebabkan dia sering terlepas solat Subuh.', q:'Bagaimana pengurusan masa dan disiplin diri boleh membantu menyelesaikan masalah ini?'}
+  ];
+  const grid = document.getElementById('scenario-grid');
+  data.forEach(s=>{
+    const card=document.createElement('div');
+    card.className='card scenario-card reveal';
+    card.innerHTML = `
+      <span class="badge">${s.badge}</span>
+      <h3 style="font-size:19px;">${s.title}</h3>
+      <p style="font-size:14px;">${s.body}</p>
+      <div class="scenario-q"><strong>Soalan Reflektif:</strong> ${s.q}</div>
+      <textarea class="reflect-input" rows="3" placeholder="Tuliskan pandangan anda…"></textarea>
+    `;
+    grid.appendChild(card); io.observe(card);
+  });
+})();
+
+/* ============================================================
+   MULTIMEDIA GRID
+=============================================================== */
+(function buildMedia(){
+  const items = [
+    {t:'Video', d:'Kuliyyah "Solat" oleh Ustaz Azhar Idrus.', icon:'<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>', l:'https://www.youtube.com/watch?v=yGmOrNkDJd8'},
+    {t:'Podcast', d:'Perbincangan audio tentang hikmah &amp; kepentingan solat.', icon:'<path d="M12 1a4 4 0 00-4 4v6a4 4 0 008 0V5a4 4 0 00-4-4z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/>'},
+    {t:'Infografik', d:'Ringkasan visual rukun dan syarat solat.', icon:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>'},
+    {t:'Ilustrasi Animasi', d:'Watak animasi menerangkan konsep solat secara ringkas.', icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'},
+    {t:'Bacaan Audio', d:'Rakaman bacaan Al-Fatihah &amp; doa-doa solat.', icon:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19 12a4 4 0 00-2-3.5"/>'},
+    {t:'Pergerakan 3D', d:'Simulasi 3D pergerakan solat untuk pembelajaran visual.', icon:'<path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>'},
+    {t:'Konsep AR/VR', d:'Prototaip realiti terimbuh untuk latihan solat interaktif.', icon:'<rect x="2" y="7" width="20" height="10" rx="3"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/>'},
+    {t:'Kod QR', d:'Imbas untuk akses pantas kepada sumber tambahan.', icon:''}
+  ];
+  const grid = document.getElementById('media-grid');
+  items.forEach(m=>{
+    const card=document.createElement('div');
+    card.className='card media-card reveal';
+    if(m.t==='Kod QR'){
+      card.innerHTML = `<h4>${m.t}</h4><p>${m.d}</p><div class="qr-box"></div>`;
+    } else if(m.l){
+      card.innerHTML = `<div class="icon-line"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">${m.icon}</svg></div><h4>${m.t}</h4></div><p>${m.d}</p><a href="${m.l}" target="_blank" rel="noopener noreferrer" class="tool-embed" style="margin-top:14px;">Tonton di YouTube ↗</a>`;
+    } else {
+      card.innerHTML = `<div class="icon-line"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">${m.icon}</svg></div><h4>${m.t}</h4></div><p>${m.d}</p>`;
+    }
+    grid.appendChild(card); io.observe(card);
+  });
+})();
+
+/* ============================================================
+   ETHICS LIST
+=============================================================== */
+(function buildEthics(){
+  const items = [
+    {t:'Hak Cipta (Copyright)', d:'Semua kandungan berlesen digunakan mengikut had penggunaan wajar dan diberikan atribusi yang sewajarnya.'},
+    {t:'Creative Commons', d:'Imej dan media sokongan dipilih daripada sumber berlesen CC atau bebas hak cipta.'},
+    {t:'Tiada Plagiarisme', d:'Semua idea dan petikan daripada sumber luar dinyatakan sumbernya secara telus.'},
+    {t:'Etika Penggunaan AI', d:'Bantuan AI digunakan sebagai alat bantu penyusunan, bukan penggantian usaha akademik asal.'},
+    {t:'Integriti Akademik', d:'Kerja ini mematuhi garis panduan integriti akademik universiti sepenuhnya.'},
+    {t:'Format Petikan APA', d:'Semua rujukan disusun mengikut format APA Edisi ke-7 yang konsisten.'}
+  ];
+  const holder = document.getElementById('ethics-list');
+  items.forEach((it,i)=>{
+    const el = document.createElement('div');
+    el.className='ethics-item reveal';
+    el.innerHTML = `<div class="ethics-num">${String(i+1).padStart(2,'0')}</div><div><h4>${it.t}</h4><p>${it.d}</p></div>`;
+    holder.appendChild(el); io.observe(el);
+  });
+})();
+
+/* ============================================================
+   REFERENCES
+=============================================================== */
+(function buildRefs(){
+  const refs = [
+    "Al-Qur'an al-Karim.",
+    "Al-Bukhari, M. I. (t.t.). <em>Sahih al-Bukhari</em> (Kitab al-Iman).",
+    "Kementerian Pendidikan Malaysia. (2019). <em>Kurikulum Standard Sekolah Menengah: Pendidikan Islam</em>. Putrajaya: Bahagian Pembangunan Kurikulum.",
+    "De Bono, E. (1985). <em>Six thinking hats</em>. Little, Brown and Company.",
+    "De Bono, E. (1973). <em>CoRT thinking programme</em>. Pergamon Press.",
+    "Ausubel, D. P. (1968). <em>Educational psychology: A cognitive view</em>. Holt, Rinehart and Winston.",
+    "Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science, 12</em>(2), 257–285.",
+    "Buzan, T., &amp; Buzan, B. (1996). <em>The mind map book</em>. Plume.",
+    "[Placeholder] Nama Pengarang. (Tahun). Tajuk artikel/buku. Penerbit."
+  ];
+  const holder = document.getElementById('ref-list');
+  refs.forEach(r=>{
+    const el = document.createElement('div');
+    el.className='ref-item'; el.innerHTML = r;
+    holder.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   FAQ
+=============================================================== */
+(function buildFaq(){
+  const faqs = [
+    {q:'Apakah tujuan utama laman web ini?', a:'Laman ini direka sebagai persekitaran pembelajaran digital bermakna bagi tajuk "Solat Sebagai Tiang Agama" menggunakan pelbagai alat kemahiran berfikir.'},
+    {q:'Bagaimana saya menggunakan Alat Kemahiran Berfikir di sini?', a:'Layari bahagian "Alat Kemahiran Berfikir" dan klik pada setiap tab untuk meneroka Peta Bulatan, Peta Pokok, Peta Alir, dan lain-lain.'},
+    {q:'Adakah refleksi saya disimpan secara kekal?', a:'Tidak. Refleksi hanya disimpan sementara dalam sesi pelayar semasa dan tidak dihantar ke mana-mana pelayan.'},
+    {q:'Bolehkah saya menggunakan Dark Mode?', a:'Ya, klik ikon bulan/matahari di bar navigasi untuk menukar antara mod terang dan gelap.'}
+  ];
+  const holder = document.getElementById('faq-list');
+  faqs.forEach(f=>{
+    const el = document.createElement('div');
+    el.className='faq-item';
+    el.innerHTML = `<div class="faq-head"><h5>${f.q}</h5><div class="accordion-plus"></div></div><div class="faq-body"><p>${f.a}</p></div>`;
+    el.querySelector('.faq-head').addEventListener('click', ()=>el.classList.toggle('open'));
+    holder.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   JOURNAL SAVE (in-memory only, per session)
+=============================================================== */
+document.getElementById('journal-save-btn').addEventListener('click', ()=>{
+  document.getElementById('journal-note').textContent = 'Refleksi anda telah disimpan buat sementara waktu untuk sesi ini. Terima kasih atas renungan anda.';
+  document.getElementById('journal-note').style.color = 'var(--primary)';
+});
+
+/* ============================================================
+   AI TEACHING COMPANION — Gemini AI (client-side)
+=============================================================== */
+(function(){
+  const GEMINI_MODEL = 'gemini-2.0-flash';
+  const STORAGE_KEY = 'tiangAgama_geminiApiKey';
+  const SYSTEM_PROMPT = `Anda ialah "Rakan Solat AI", seorang rakan pembelajaran mesra yang membantu pelajar universiti memahami solat.
+Jawab HANYA dalam Bahasa Melayu, dengan nada mesra, sopan, dan mudah difahami.
+Fokus utama anda ialah topik solat: definisi, dalil, rukun, syarat sah/wajib, perkara membatalkan solat, waktu solat, solat jamak/qasar, solat qada', hikmah solat, dan pengamalannya dalam kehidupan seharian pelajar.
+Jika soalan langsung tidak berkaitan solat, jawab ringkas sahaja dan bawa perbualan kembali kepada topik solat dengan mesra.
+Jawapan hendaklah ringkas, tersusun (boleh guna senarai bila sesuai), dan berdasarkan kefahaman fiqh yang umum diterima. Ingatkan pelajar untuk merujuk ustaz/ustazah atau guru bagi isu hukum yang lebih terperinci apabila perlu.`;
+
+  const keyToggle = document.getElementById('ai-key-toggle');
+  const keyPanel = document.getElementById('ai-key-panel');
+  const keyInput = document.getElementById('ai-key-input');
+  const keySave = document.getElementById('ai-key-save');
+  const keyStatus = document.getElementById('ai-key-status');
+  const messagesEl = document.getElementById('ai-messages');
+  const form = document.getElementById('ai-form');
+  const input = document.getElementById('ai-input');
+  const sendBtn = document.getElementById('ai-send');
+  const chips = document.querySelectorAll('.ai-chip');
+
+  if (!form) return;
+
+  function getKey(){ return localStorage.getItem(STORAGE_KEY) || ''; }
+  function refreshStatus(){
+    const k = getKey();
+    if (k){
+      keyStatus.textContent = 'Status: API Key ditetapkan ✓ Rakan AI sedia digunakan.';
+      keyStatus.classList.add('ok');
+    } else {
+      keyStatus.textContent = 'Status: API Key belum ditetapkan.';
+      keyStatus.classList.remove('ok');
+    }
+  }
+  refreshStatus();
+  if (!getKey()) keyPanel.classList.add('open');
+
+  keyToggle.addEventListener('click', ()=> keyPanel.classList.toggle('open'));
+  keySave.addEventListener('click', ()=>{
+    const val = keyInput.value.trim();
+    if (!val){ keyInput.focus(); return; }
+    localStorage.setItem(STORAGE_KEY, val);
+    keyInput.value = '';
+    refreshStatus();
+    keyPanel.classList.remove('open');
+  });
+
+  function addMessage(role, text){
+    const row = document.createElement('div');
+    row.className = 'ai-msg ' + (role === 'user' ? 'ai-msg-user' : 'ai-msg-bot');
+    const bubble = document.createElement('div');
+    bubble.className = 'ai-msg-bubble';
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
+  function addTyping(){
+    const row = document.createElement('div');
+    row.className = 'ai-msg ai-msg-bot';
+    row.innerHTML = '<div class="ai-msg-bubble ai-typing"><span></span><span></span><span></span></div>';
+    messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return row;
+  }
+
+  const history = [];
+
+  async function askGemini(question){
+    const key = getKey();
+    if (!key){
+      addMessage('bot', 'Sila tetapkan Gemini API Key anda dahulu melalui butang "Tetapan API Key" di atas sebelum bertanya.');
+      keyPanel.classList.add('open');
+      return;
+    }
+    history.push({ role:'user', parts:[{ text: question }] });
+    const typingRow = addTyping();
+    sendBtn.disabled = true;
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts:[{ text: SYSTEM_PROMPT }] },
+          contents: history,
+          generationConfig:{ temperature:0.6, maxOutputTokens:700 }
+        })
+      });
+      const data = await res.json();
+      typingRow.remove();
+      if (!res.ok){
+        const msg = (data && data.error && data.error.message) ? data.error.message : 'Ralat tidak diketahui.';
+        addMessage('bot', 'Maaf, berlaku ralat semasa menghubungi Gemini AI: ' + msg);
+        return;
+      }
+      const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+        ? data.candidates[0].content.parts.map(p=>p.text||'').join('').trim()
+        : '';
+      if (!reply){
+        addMessage('bot', 'Maaf, saya tidak dapat menjana jawapan buat masa ini. Sila cuba semula.');
+        return;
+      }
+      history.push({ role:'model', parts:[{ text: reply }] });
+      addMessage('bot', reply);
+    } catch (err){
+      typingRow.remove();
+      addMessage('bot', 'Maaf, sambungan ke Gemini AI gagal. Sila semak sambungan internet atau API Key anda dan cuba lagi.');
+      console.warn('Gemini AI error:', err);
+    } finally {
+      sendBtn.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    addMessage('user', q);
+    input.value = '';
+    input.style.height = 'auto';
+    askGemini(q);
+  });
+
+  input.addEventListener('input', ()=>{
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+  });
+  input.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  chips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      input.value = chip.textContent;
+      form.requestSubmit();
+    });
+  });
+})();
+
+/* ============================================================
+   SEARCH
+=============================================================== */
+const searchIndex = [
+  {t:'Pengenalan Solat', s:'#intro'}, {t:'Konsep Solat', s:'#concept'},
+  {t:'Peta Bulatan', s:'#tools'}, {t:'Peta Pokok', s:'#tools'}, {t:'Peta Alir', s:'#tools'},
+  {t:'Peta Kurungan', s:'#tools'}, {t:'Peta Buih Berganda', s:'#tools'}, {t:'Six Thinking Hats', s:'#tools'}, {t:'CoRT', s:'#tools'},
+  {t:'6C KPPB', s:'#kppb'}, {t:'Aktiviti Interaktif', s:'#interactive'}, {t:'Rakan Membantu Mengajar (Gemini AI)', s:'#ai-helper'}, {t:'Kajian Kes', s:'#scenario'},
+  {t:'Multimedia', s:'#multimedia'}, {t:'Justifikasi', s:'#justification'}, {t:'Jurnal Refleksi', s:'#reflection'},
+  {t:'Etika Digital', s:'#ethics'}, {t:'Rujukan APA', s:'#references'}
+];
+const searchToggle = document.getElementById('search-toggle');
+const searchOverlay = document.getElementById('search-overlay');
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+function renderResults(list){
+  searchResults.innerHTML = list.map(r=>`<a class="search-result" href="${r.s}"><strong>${r.t}</strong><span>Ke bahagian ${r.s.replace('#','')}</span></a>`).join('');
+}
+renderResults(searchIndex);
+searchToggle.addEventListener('click', ()=>{ searchOverlay.classList.add('show'); searchInput.focus(); });
+searchOverlay.addEventListener('click', (e)=>{ if(e.target===searchOverlay) searchOverlay.classList.remove('show'); });
+searchInput.addEventListener('input', ()=>{
+  const q = searchInput.value.toLowerCase();
+  renderResults(searchIndex.filter(r=>r.t.toLowerCase().includes(q)));
+});
+document.querySelectorAll('.search-result').forEach(a=>a.addEventListener('click', ()=>searchOverlay.classList.remove('show')));
+searchResults.addEventListener('click', ()=>setTimeout(()=>searchOverlay.classList.remove('show'),200));
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') searchOverlay.classList.remove('show'); });
+
+/* mobile nav toggle -> smooth scroll fallback (simple: reveal links) */
+document.querySelector('.nav-toggle')?.addEventListener('click', ()=>{
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display==='flex' ? 'none' : 'flex';
+  links.style.position='fixed'; links.style.top='70px'; links.style.left='0'; links.style.right='0';
+  links.style.flexDirection='column'; links.style.background='var(--surface-solid)'; links.style.padding='20px'; links.style.zIndex='950';
+});
+</script>
+
+<script type="module">
+/* ============================================================
+   GRIDSCAN — WebGL shader background (ported from a React/R3F
+   component to plain JS/three.js for this static site).
+   Face-webcam tracking from the original component is omitted
+   here; the effect reacts to pointer movement instead.
+=============================================================== */
+import * as THREE from 'three';
+import { BloomEffect, ChromaticAberrationEffect, EffectComposer, EffectPass, RenderPass } from 'postprocessing';
+
+const vert = `
+varying vec2 vUv;
+void main(){
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.0, 1.0);
+}
+`;
+
+const frag = `
+precision highp float;
+uniform vec3 iResolution;
+uniform float iTime;
+uniform vec2 uSkew;
+uniform float uTilt;
+uniform float uYaw;
+uniform float uLineThickness;
+uniform vec3 uLinesColor;
+uniform vec3 uScanColor;
+uniform float uGridScale;
+uniform float uLineStyle;
+uniform float uLineJitter;
+uniform float uScanOpacity;
+uniform float uScanDirection;
+uniform float uNoise;
+uniform float uBloomOpacity;
+uniform float uScanGlow;
+uniform float uScanSoftness;
+uniform float uPhaseTaper;
+uniform float uScanDuration;
+uniform float uScanDelay;
+varying vec2 vUv;
+
+uniform float uScanStarts[8];
+uniform float uScanCount;
+
+const int MAX_SCANS = 8;
+
+float smoother01(float a, float b, float x){
+  float t = clamp((x - a) / max(1e-5, (b - a)), 0.0, 1.0);
+  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord)
+{
+    vec2 p = (2.0 * fragCoord - iResolution.xy) / iResolution.y;
+
+    vec3 ro = vec3(0.0);
+    vec3 rd = normalize(vec3(p, 2.0));
+
+    float cR = cos(uTilt), sR = sin(uTilt);
+    rd.xy = mat2(cR, -sR, sR, cR) * rd.xy;
+
+    float cY = cos(uYaw), sY = sin(uYaw);
+    rd.xz = mat2(cY, -sY, sY, cY) * rd.xz;
+
+    vec2 skew = clamp(uSkew, vec2(-0.7), vec2(0.7));
+    rd.xy += skew * rd.z;
+
+    vec3 color = vec3(0.0);
+  float minT = 1e20;
+  float gridScale = max(1e-5, uGridScale);
+    float fadeStrength = 2.0;
+    vec2 gridUV = vec2(0.0);
+
+  float hitIsY = 1.0;
+    for (int i = 0; i < 4; i++)
+    {
+        float isY = float(i < 2);
+        float pos = mix(-0.2, 0.2, float(i)) * isY + mix(-0.5, 0.5, float(i - 2)) * (1.0 - isY);
+        float num = pos - (isY * ro.y + (1.0 - isY) * ro.x);
+        float den = isY * rd.y + (1.0 - isY) * rd.x;
+        float t = num / den;
+        vec3 h = ro + rd * t;
+
+        float depthBoost = smoothstep(0.0, 3.0, h.z);
+        h.xy += skew * 0.15 * depthBoost;
+
+    bool use = t > 0.0 && t < minT;
+    gridUV = use ? mix(h.zy, h.xz, isY) / gridScale : gridUV;
+    minT = use ? t : minT;
+    hitIsY = use ? isY : hitIsY;
+    }
+
+    vec3 hit = ro + rd * minT;
+    float dist = length(hit - ro);
+
+  float jitterAmt = clamp(uLineJitter, 0.0, 1.0);
+  if (jitterAmt > 0.0) {
+    vec2 j = vec2(
+      sin(gridUV.y * 2.7 + iTime * 1.8),
+      cos(gridUV.x * 2.3 - iTime * 1.6)
+    ) * (0.15 * jitterAmt);
+    gridUV += j;
+  }
+  float fx = fract(gridUV.x);
+  float fy = fract(gridUV.y);
+  float ax = min(fx, 1.0 - fx);
+  float ay = min(fy, 1.0 - fy);
+  float wx = fwidth(gridUV.x);
+  float wy = fwidth(gridUV.y);
+  float halfPx = max(0.0, uLineThickness) * 0.5;
+
+  float tx = halfPx * wx;
+  float ty = halfPx * wy;
+
+  float aax = wx;
+  float aay = wy;
+
+  float lineX = 1.0 - smoothstep(tx, tx + aax, ax);
+  float lineY = 1.0 - smoothstep(ty, ty + aay, ay);
+  if (uLineStyle > 0.5) {
+    float dashRepeat = 4.0;
+    float dashDuty = 0.5;
+    float vy = fract(gridUV.y * dashRepeat);
+    float vx = fract(gridUV.x * dashRepeat);
+    float dashMaskY = step(vy, dashDuty);
+    float dashMaskX = step(vx, dashDuty);
+    if (uLineStyle < 1.5) {
+      lineX *= dashMaskY;
+      lineY *= dashMaskX;
+    } else {
+      float dotRepeat = 6.0;
+      float dotWidth = 0.18;
+      float cy = abs(fract(gridUV.y * dotRepeat) - 0.5);
+      float cx = abs(fract(gridUV.x * dotRepeat) - 0.5);
+      float dotMaskY = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.y * dotRepeat), cy);
+      float dotMaskX = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.x * dotRepeat), cx);
+      lineX *= dotMaskY;
+      lineY *= dotMaskX;
+    }
+  }
+  float primaryMask = max(lineX, lineY);
+
+  vec2 gridUV2 = (hitIsY > 0.5 ? hit.xz : hit.zy) / gridScale;
+  if (jitterAmt > 0.0) {
+    vec2 j2 = vec2(
+      cos(gridUV2.y * 2.1 - iTime * 1.4),
+      sin(gridUV2.x * 2.5 + iTime * 1.7)
+    ) * (0.15 * jitterAmt);
+    gridUV2 += j2;
+  }
+  float fx2 = fract(gridUV2.x);
+  float fy2 = fract(gridUV2.y);
+  float ax2 = min(fx2, 1.0 - fx2);
+  float ay2 = min(fy2, 1.0 - fy2);
+  float wx2 = fwidth(gridUV2.x);
+  float wy2 = fwidth(gridUV2.y);
+  float tx2 = halfPx * wx2;
+  float ty2 = halfPx * wy2;
+  float aax2 = wx2;
+  float aay2 = wy2;
+  float lineX2 = 1.0 - smoothstep(tx2, tx2 + aax2, ax2);
+  float lineY2 = 1.0 - smoothstep(ty2, ty2 + aay2, ay2);
+  if (uLineStyle > 0.5) {
+    float dashRepeat2 = 4.0;
+    float dashDuty2 = 0.5;
+    float vy2m = fract(gridUV2.y * dashRepeat2);
+    float vx2m = fract(gridUV2.x * dashRepeat2);
+    float dashMaskY2 = step(vy2m, dashDuty2);
+    float dashMaskX2 = step(vx2m, dashDuty2);
+    if (uLineStyle < 1.5) {
+      lineX2 *= dashMaskY2;
+      lineY2 *= dashMaskX2;
+    } else {
+      float dotRepeat2 = 6.0;
+      float dotWidth2 = 0.18;
+      float cy2 = abs(fract(gridUV2.y * dotRepeat2) - 0.5);
+      float cx2 = abs(fract(gridUV2.x * dotRepeat2) - 0.5);
+      float dotMaskY2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.y * dotRepeat2), cy2);
+      float dotMaskX2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.x * dotRepeat2), cx2);
+      lineX2 *= dotMaskY2;
+      lineY2 *= dotMaskX2;
+    }
+  }
+    float altMask = max(lineX2, lineY2);
+
+    float edgeDistX = min(abs(hit.x - (-0.5)), abs(hit.x - 0.5));
+    float edgeDistY = min(abs(hit.y - (-0.2)), abs(hit.y - 0.2));
+    float edgeDist = mix(edgeDistY, edgeDistX, hitIsY);
+    float edgeGate = 1.0 - smoothstep(gridScale * 0.5, gridScale * 2.0, edgeDist);
+    altMask *= edgeGate;
+
+  float lineMask = max(primaryMask, altMask);
+
+    float fade = exp(-dist * fadeStrength);
+
+    float dur = max(0.05, uScanDuration);
+    float del = max(0.0, uScanDelay);
+    float scanZMax = 2.0;
+    float widthScale = max(0.1, uScanGlow);
+    float sigma = max(0.001, 0.18 * widthScale * uScanSoftness);
+    float sigmaA = sigma * 2.0;
+
+    float combinedPulse = 0.0;
+    float combinedAura = 0.0;
+
+    float cycle = dur + del;
+    float tCycle = mod(iTime, cycle);
+    float scanPhase = clamp((tCycle - del) / dur, 0.0, 1.0);
+    float phase = scanPhase;
+    if (uScanDirection > 0.5 && uScanDirection < 1.5) {
+      phase = 1.0 - phase;
+    } else if (uScanDirection > 1.5) {
+      float t2 = mod(max(0.0, iTime - del), 2.0 * dur);
+      phase = (t2 < dur) ? (t2 / dur) : (1.0 - (t2 - dur) / dur);
+    }
+    float scanZ = phase * scanZMax;
+    float dz = abs(hit.z - scanZ);
+    float lineBand = exp(-0.5 * (dz * dz) / (sigma * sigma));
+    float taper = clamp(uPhaseTaper, 0.0, 0.49);
+    float headW = taper;
+    float tailW = taper;
+    float headFade = smoother01(0.0, headW, phase);
+    float tailFade = 1.0 - smoother01(1.0 - tailW, 1.0, phase);
+    float phaseWindow = headFade * tailFade;
+    float pulseBase = lineBand * phaseWindow;
+    combinedPulse += pulseBase * clamp(uScanOpacity, 0.0, 1.0);
+    float auraBand = exp(-0.5 * (dz * dz) / (sigmaA * sigmaA));
+    combinedAura += (auraBand * 0.25) * phaseWindow * clamp(uScanOpacity, 0.0, 1.0);
+
+    for (int i = 0; i < MAX_SCANS; i++) {
+      if (float(i) >= uScanCount) break;
+      float tActiveI = iTime - uScanStarts[i];
+      float phaseI = clamp(tActiveI / dur, 0.0, 1.0);
+      if (uScanDirection > 0.5 && uScanDirection < 1.5) {
+        phaseI = 1.0 - phaseI;
+      } else if (uScanDirection > 1.5) {
+        phaseI = (phaseI < 0.5) ? (phaseI * 2.0) : (1.0 - (phaseI - 0.5) * 2.0);
+      }
+      float scanZI = phaseI * scanZMax;
+      float dzI = abs(hit.z - scanZI);
+      float lineBandI = exp(-0.5 * (dzI * dzI) / (sigma * sigma));
+      float headFadeI = smoother01(0.0, headW, phaseI);
+      float tailFadeI = 1.0 - smoother01(1.0 - tailW, 1.0, phaseI);
+      float phaseWindowI = headFadeI * tailFadeI;
+      combinedPulse += lineBandI * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);
+      float auraBandI = exp(-0.5 * (dzI * dzI) / (sigmaA * sigmaA));
+      combinedAura += (auraBandI * 0.25) * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);
+    }
+
+  float lineVis = lineMask;
+  vec3 gridCol = uLinesColor * lineVis * fade;
+  vec3 scanCol = uScanColor * combinedPulse;
+  vec3 scanAura = uScanColor * combinedAura;
+
+    color = gridCol + scanCol + scanAura;
+
+  float n = fract(sin(dot(gl_FragCoord.xy + vec2(iTime * 123.4), vec2(12.9898,78.233))) * 43758.5453123);
+  color += (n - 0.5) * uNoise;
+  color = clamp(color, 0.0, 1.0);
+  float alpha = clamp(max(lineVis, combinedPulse), 0.0, 1.0);
+  float gx = 1.0 - smoothstep(tx * 2.0, tx * 2.0 + aax * 2.0, ax);
+  float gy = 1.0 - smoothstep(ty * 2.0, ty * 2.0 + aay * 2.0, ay);
+  float halo = max(gx, gy) * fade;
+  alpha = max(alpha, halo * clamp(uBloomOpacity, 0.0, 1.0));
+  fragColor = vec4(color, alpha);
+}
+
+void main(){
+  vec4 c;
+  mainImage(c, vUv * iResolution.xy);
+  gl_FragColor = c;
+}
+`;
+
+function srgbColor(hex) {
+  const c = new THREE.Color(hex);
+  return c.convertSRGBToLinear();
+}
+
+function smoothDampVec2(current, target, currentVelocity, smoothTime, maxSpeed, deltaTime) {
+  const out = current.clone();
+  smoothTime = Math.max(0.0001, smoothTime);
+  const omega = 2 / smoothTime;
+  const x = omega * deltaTime;
+  const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+
+  let change = current.clone().sub(target);
+  const originalTo = target.clone();
+
+  const maxChange = maxSpeed * smoothTime;
+  if (change.length() > maxChange) change.setLength(maxChange);
+
+  target = current.clone().sub(change);
+  const temp = currentVelocity.clone().addScaledVector(change, omega).multiplyScalar(deltaTime);
+  currentVelocity.sub(temp.clone().multiplyScalar(omega));
+  currentVelocity.multiplyScalar(exp);
+
+  out.copy(target.clone().add(change.add(temp).multiplyScalar(exp)));
+
+  const origMinusCurrent = originalTo.clone().sub(current);
+  const outMinusOrig = out.clone().sub(originalTo);
+  if (origMinusCurrent.dot(outMinusOrig) > 0) {
+    out.copy(originalTo);
+    currentVelocity.set(0, 0);
+  }
+  return out;
+}
+
+function smoothDampFloat(current, target, velRef, smoothTime, maxSpeed, deltaTime) {
+  smoothTime = Math.max(0.0001, smoothTime);
+  const omega = 2 / smoothTime;
+  const x = omega * deltaTime;
+  const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+
+  let change = current - target;
+  const originalTo = target;
+
+  const maxChange = maxSpeed * smoothTime;
+  change = Math.sign(change) * Math.min(Math.abs(change), maxChange);
+
+  target = current - change;
+  const temp = (velRef.v + omega * change) * deltaTime;
+  velRef.v = (velRef.v - omega * temp) * exp;
+
+  let out = target + (change + temp) * exp;
+
+  const origMinusCurrent = originalTo - current;
+  const outMinusOrig = out - originalTo;
+  if (origMinusCurrent * outMinusOrig > 0) {
+    out = originalTo;
+    velRef.v = 0;
+  }
+  return { value: out, v: velRef.v };
+}
+
+function initGridScan(container, options = {}) {
+  const {
+    sensitivity = 0.55,
+    lineThickness = 1,
+    linesColor = '#114B3A',
+    scanColor = '#C9A24B',
+    scanOpacity = 0.32,
+    gridScale = 0.14,
+    lineStyle = 'solid',
+    lineJitter = 0.08,
+    scanDirection = 'pingpong',
+    enablePost = true,
+    bloomIntensity = 0.25,
+    bloomThreshold = 0.1,
+    bloomSmoothing = 0.3,
+    chromaticAberration = 0.0015,
+    noiseIntensity = 0.012,
+    scanGlow = 0.5,
+    scanSoftness = 2,
+    scanPhaseTaper = 0.9,
+    scanDuration = 4.0,
+    scanDelay = 3.0,
+    snapBackDelay = 250
+  } = options;
+
+  const MAX_SCANS = 8;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.autoClear = false;
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
+
+  const uniforms = {
+    iResolution: { value: new THREE.Vector3(container.clientWidth, container.clientHeight, renderer.getPixelRatio()) },
+    iTime: { value: 0 },
+    uSkew: { value: new THREE.Vector2(0, 0) },
+    uTilt: { value: 0 },
+    uYaw: { value: 0 },
+    uLineThickness: { value: lineThickness },
+    uLinesColor: { value: srgbColor(linesColor) },
+    uScanColor: { value: srgbColor(scanColor) },
+    uGridScale: { value: gridScale },
+    uLineStyle: { value: lineStyle === 'dashed' ? 1 : lineStyle === 'dotted' ? 2 : 0 },
+    uLineJitter: { value: Math.max(0, Math.min(1, lineJitter || 0)) },
+    uScanOpacity: { value: scanOpacity },
+    uNoise: { value: noiseIntensity },
+    uBloomOpacity: { value: bloomIntensity },
+    uScanGlow: { value: scanGlow },
+    uScanSoftness: { value: scanSoftness },
+    uPhaseTaper: { value: scanPhaseTaper },
+    uScanDuration: { value: scanDuration },
+    uScanDelay: { value: scanDelay },
+    uScanDirection: { value: scanDirection === 'backward' ? 1 : scanDirection === 'pingpong' ? 2 : 0 },
+    uScanStarts: { value: new Array(MAX_SCANS).fill(0) },
+    uScanCount: { value: 0 }
+  };
+
+  const material = new THREE.ShaderMaterial({
+    uniforms, vertexShader: vert, fragmentShader: frag,
+    transparent: true, depthWrite: false, depthTest: false
+  });
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  scene.add(quad);
+
+  let composer = null;
+  if (enablePost) {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new BloomEffect({ intensity: 1.0, luminanceThreshold: bloomThreshold, luminanceSmoothing: bloomSmoothing });
+    bloom.blendMode.opacity.value = Math.max(0, bloomIntensity);
+    const chroma = new ChromaticAberrationEffect({
+      offset: new THREE.Vector2(chromaticAberration, chromaticAberration),
+      radialModulation: true, modulationOffset: 0.0
+    });
+    const pass = new EffectPass(camera, bloom, chroma);
+    pass.renderToScreen = true;
+    composer.addPass(pass);
+  }
+
+  const s = THREE.MathUtils.clamp(sensitivity, 0, 1);
+  const skewScale = THREE.MathUtils.lerp(0.06, 0.2, s);
+  const tiltScale = THREE.MathUtils.lerp(0.12, 0.3, s);
+  const yawScale = THREE.MathUtils.lerp(0.1, 0.28, s);
+  const smoothTime = THREE.MathUtils.lerp(0.45, 0.12, s);
+  const yBoost = THREE.MathUtils.lerp(1.2, 1.6, s);
+  const maxSpeed = Infinity;
+
+  const lookTarget = new THREE.Vector2(0, 0);
+  const lookCurrent = new THREE.Vector2(0, 0);
+  const lookVel = new THREE.Vector2(0, 0);
+  let tiltTarget = 0, tiltCurrent = 0, tiltVel = 0;
+  let yawTarget = 0, yawCurrent = 0, yawVel = 0;
+  let leaveTimer = null;
+
+  function onMove(e) {
+    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+    const rect = container.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    lookTarget.set(nx, ny);
+    yawTarget = nx * 0.6;
+  }
+  function onEnter() { if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; } }
+  function onLeave() {
+    if (leaveTimer) clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(() => { lookTarget.set(0, 0); tiltTarget = 0; yawTarget = 0; }, Math.max(0, snapBackDelay || 0));
+  }
+  const parentHero = container.closest('.hero') || container;
+  parentHero.addEventListener('mousemove', onMove);
+  parentHero.addEventListener('mouseenter', onEnter);
+  parentHero.addEventListener('mouseleave', onLeave);
+
+  function onResize() {
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    uniforms.iResolution.value.set(container.clientWidth, container.clientHeight, renderer.getPixelRatio());
+    if (composer) composer.setSize(container.clientWidth, container.clientHeight);
+  }
+  window.addEventListener('resize', onResize);
+
+  let last = performance.now();
+  let rafId;
+  function tick() {
+    const now = performance.now();
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
+    last = now;
+
+    lookCurrent.copy(smoothDampVec2(lookCurrent, lookTarget, lookVel, smoothTime, maxSpeed, dt));
+    const tSm = smoothDampFloat(tiltCurrent, tiltTarget, { v: tiltVel }, smoothTime, maxSpeed, dt);
+    tiltCurrent = tSm.value; tiltVel = tSm.v;
+    const ySm = smoothDampFloat(yawCurrent, yawTarget, { v: yawVel }, smoothTime, maxSpeed, dt);
+    yawCurrent = ySm.value; yawVel = ySm.v;
+
+    uniforms.uSkew.value.set(lookCurrent.x * skewScale, -lookCurrent.y * yBoost * skewScale);
+    uniforms.uTilt.value = tiltCurrent * tiltScale;
+    uniforms.uYaw.value = THREE.MathUtils.clamp(yawCurrent * yawScale, -0.6, 0.6);
+    uniforms.iTime.value = now / 1000;
+
+    renderer.clear(true, true, true);
+    if (composer) composer.render(dt); else renderer.render(scene, camera);
+    rafId = requestAnimationFrame(tick);
+  }
+  rafId = requestAnimationFrame(tick);
+
+  return function dispose() {
+    cancelAnimationFrame(rafId);
+    window.removeEventListener('resize', onResize);
+    parentHero.removeEventListener('mousemove', onMove);
+    parentHero.removeEventListener('mouseenter', onEnter);
+    parentHero.removeEventListener('mouseleave', onLeave);
+    material.dispose();
+    quad.geometry.dispose();
+    if (composer) composer.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    if (container.contains(renderer.domElement)) container.removeChild(renderer.domElement);
+  };
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('gridscan-bg');
+  if (!el) return;
+  try {
+    initGridScan(el, {
+      linesColor: '#114B3A',
+      scanColor: '#C9A24B',
+      gridScale: 0.16,
+      lineJitter: 0.06,
+      scanOpacity: 0.3,
+      bloomIntensity: 0.22,
+      chromaticAberration: 0.0012,
+      scanDuration: 4.2,
+      scanDelay: 3
+    });
+  } catch (err) {
+    console.warn('GridScan background unavailable, falling back to static hero background.', err);
+    el.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
